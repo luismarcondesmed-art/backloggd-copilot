@@ -1,0 +1,1788 @@
+<!DOCTYPE html><html><head><style type="text/css">.turbo-progress-bar {
+  position: fixed;
+  display: block;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: #0076ff;
+  z-index: 2147483647;
+  transition:
+    width 300ms ease-out,
+    opacity 150ms 150ms ease-in;
+  transform: translate3d(0, 0, 0);
+}
+</style>
+			
+		<title>Games | Backloggd</title>
+
+		<!-- HTML Meta Tags -->
+			<meta name="description" content="Keep a virtual backlog of your video game collection, then rate and review the ones you've played to share with your friends!">
+
+			<!-- Google / Search Engine Tags -->
+			<meta itemprop="name" content="Games | Backloggd">
+			<meta itemprop="description" content="Keep a virtual backlog of your video game collection, then rate and review the ones you've played to share with your friends!">
+			<meta itemprop="image" content="https://backloggd.b-cdn.net/meta_banner.png">
+
+			<!-- Facebook Meta Tags -->
+			<meta property="og:url" content="https://www.backloggd.com">
+			<meta property="og:type" content="website">
+			<meta property="og:title" content="Games | Backloggd">
+			<meta property="og:description" content="Keep a virtual backlog of your video game collection, then rate and review the ones you've played to share with your friends!">
+			<meta property="og:image" content="https://backloggd.b-cdn.net/meta_banner.png">
+
+			<!-- Twitter Meta Tags -->
+			<meta name="twitter:card" content="summary_large_image">
+			<meta name="twitter:title" content="Games | Backloggd">
+			<meta name="twitter:description" content="Keep a virtual backlog of your video game collection, then rate and review the ones you've played to share with your friends!">
+			<meta name="twitter:image" content="https://backloggd.b-cdn.net/meta_banner.png">
+
+			<!-- Meta Tags Generated via http://heymeta.com -->
+		
+		<meta name="csrf-param" content="authenticity_token">
+<meta name="csrf-token" content="nlaS4oQpmA-gR01l-tXec_J7loQU2sEWP4nxGObTrO6ipN9wLFnhRDjfgal2qR3e3Fsu4xDJ_-XNkw4QynfwFw">
+			<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<meta name="google-site-verification" content="xlWrQJ4YzVwdsRQ9-Asux-nkCT1gYdCAvOxfOsq0ARE">
+		<link rel="preconnect" href="https://backloggd.b-cdn.net" crossorigin="">
+		<link rel="preload" href="https://backloggd.b-cdn.net/fonts/roboto/v1/roboto-latin.woff2" as="font" type="font/woff2" crossorigin="">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/brands.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/custom-icons.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/duotone.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/utility-fill-semibold.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/utility-semibold.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/fontawesome.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/light.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/regular.min.css" rel="stylesheet">
+			<link href="https://backloggd.b-cdn.net/fonts/1.18.3/css/solid.min.css" rel="stylesheet">
+
+		<script src="https://static.backloggd.com/assets/application-3386236d.js" crossorigin="anonymous" data-turbo-track="reload"></script>
+		<link rel="stylesheet" crossorigin="anonymous" href="https://static.backloggd.com/assets/application-eac1d537.css" media="all" data-turbo-track="reload">
+
+		<meta name="turbo-prefetch" content="false">
+		
+
+		<meta name="ad-state" content="ads" data-turbo-track="reload">
+
+			<script>
+				window.googlefc = window.googlefc || {};
+				window.googlefc.usstatesoptout = window.googlefc.usstatesoptout || {};
+				window.googlefc.usstatesoptout.overrideDnsLink = true;
+			</script>
+			<script>
+				if (navigator.globalPrivacyControl) {
+					window.googletag = window.googletag || { cmd: [] };
+					googletag.cmd.push(function () { googletag.pubads().setPrivacySettings({ restrictDataProcessing: true }); });
+				}
+			</script>
+			<script src="https://hb.vntsm.com/v4/live/vms/sites/backloggd.com/index.js" data-disable-placements="vertical-sticky"></script>
+			<script>
+				(function () {
+					try { if (sessionStorage.getItem('blr')) return; sessionStorage.setItem('blr', '1'); } catch (e) { return; }
+					var d = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+					function hit(p, q) { new Image().src = '/h/' + p + '.gif?d=' + d + (q || ''); }
+					hit('k');
+					var t0 = Date.now();
+					(function poll() {
+						var ready = (window.pbjs && window.pbjs.version) || (window.googletag && window.googletag.apiReady);
+						if (!ready) { if (Date.now() - t0 < 15000) setTimeout(poll, 500); return; }
+						var q = navigator.globalPrivacyControl ? '&g=1' : '';
+						var sent = false;
+						function send(extra) { if (sent) return; sent = true; hit('r', q + (extra || '')); }
+						// The CMP restores a saved opt-out asynchronously, so wait for signalStatus "ready"
+						// before reading it; fall back to no flag after 5s.
+						var t1 = Date.now();
+						(function gpp() {
+							if (sent) return;
+							try {
+								window.__gpp('ping', function (r) {
+									if (!r || r.signalStatus !== 'ready') { if (Date.now() - t1 < 5000) setTimeout(gpp, 250); else send(''); return; }
+									var u = r.parsedSections && r.parsedSections.usnat && r.parsedSections.usnat[0];
+									send(u && (u.SaleOptOut === 1 || u.SharingOptOut === 1) ? '&o=1' : '');
+								});
+							} catch (e) { if (Date.now() - t1 < 5000) setTimeout(gpp, 250); else send(''); }
+						})();
+						setTimeout(function () { send(''); }, 6000);
+					})();
+				})();
+			</script>
+
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+				<script>
+					window.dataLayer = window.dataLayer || [];
+					function gtag(){dataLayer.push(arguments);}
+
+					gtag('consent', 'default', {
+						'ad_storage': 'denied',
+						'analytics_storage': 'denied',
+						'ad_personalization': 'denied',
+						'ad_user_data': 'denied',
+						'wait_for_update': 500
+					});
+				</script>
+			<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W5VPEML01P" data-turbo-track="reload"></script>
+
+	<script type="text/javascript" async="" importance="high" fetchpriority="high" src="https://hb.vntsm.com/v4/live/vms/ad-manager.js"></script><style>.RLyKw7AkH1ZvlB55MAmP{display:block;position:relative;z-index:2147483644;width:100%}.pTlPK1FaQVlrNDYfYjg4{all:unset;display:block;box-sizing:border-box;width:100%;padding:.25em 1em;background:#4a4a4a;cursor:pointer}.pTlPK1FaQVlrNDYfYjg4:hover{filter:brightness(90%)}.pTlPK1FaQVlrNDYfYjg4:focus-visible{outline:2px solid #174ea6}.NEoJJOmbxoZKc0THTjS0{display:block;margin:0;padding:0;font-family:"Open Sans",Arial,sans-serif;font-size:13.6px;font-weight:normal;line-height:normal;color:#fff;text-align:center}</style><style>.OckdzH2HZ35tK3y7tXRa:before,.OckdzH2HZ35tK3y7tXRa:after{content:unset}.OckdzH2HZ35tK3y7tXRa{width:100%;height:100%}.OckdzH2HZ35tK3y7tXRa,.OckdzH2HZ35tK3y7tXRa:before,.OckdzH2HZ35tK3y7tXRa:after,.OckdzH2HZ35tK3y7tXRa *{hyphens:manual;font-size:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:inherit;background:0 0;border:0;border-radius:0;border-spacing:0;border-collapse:collapse;box-sizing:content-box;clear:none;float:none;font-variant:normal;font-weight:inherit;letter-spacing:normal;line-height:1.4;margin:0;max-height:none;max-width:none;min-height:0;min-width:0;outline:0;padding:0;position:static;text-align:left;text-decoration:none;text-indent:0;text-transform:none;vertical-align:baseline;visibility:inherit;word-spacing:normal}.OckdzH2HZ35tK3y7tXRa{display:inline-block}.SgWToQqFfGrcMwzkaW13{position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;-webkit-user-select:none;-moz-user-select:none;user-select:none}.XEsSILaeeM5KintRuPQD{transition:opacity 250ms ease 0s,visibility 250ms ease 0s;opacity:.01;visibility:hidden}.XEsSILaeeM5KintRuPQD div.plUlYp04adKwyn0qvHdQ{position:absolute;top:0;left:0;right:0;height:40%;background:linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0));pointer-events:none}.XEsSILaeeM5KintRuPQD div.nYN3g178d4YL2Vd4s6mA{position:absolute;bottom:0;left:0;right:0;height:66%;background:linear-gradient(0deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0));pointer-events:none}.Ad8QhrSE3GIISryPO9T7{position:absolute;top:50%;left:50%;margin:-25px 0 0 -25px;opacity:1;text-align:left;border:4px solid rgba(255,255,255,.5);box-sizing:border-box;background-clip:padding-box;width:50px;height:50px;border-radius:25px;visibility:hidden;display:none}.Ad8QhrSE3GIISryPO9T7:before,.Ad8QhrSE3GIISryPO9T7:after{content:"";position:absolute;margin:-4px;box-sizing:inherit;width:inherit;height:inherit;border-radius:inherit;opacity:1;border:inherit;border-color:rgba(0,0,0,0);border-top-color:#fff}.wn9PyoRcUdqB4tErguAA .Ad8QhrSE3GIISryPO9T7{display:block;animation:BKrYahB8a1dyv1rM5zwt 0s linear .3s forwards}.wn9PyoRcUdqB4tErguAA .Ad8QhrSE3GIISryPO9T7:before,.wn9PyoRcUdqB4tErguAA .Ad8QhrSE3GIISryPO9T7:after{animation:G_FiHUCEH0pS_GOFLE7m 1.1s cubic-bezier(0.6, 0.2, 0, 0.8) infinite,juB6kt12QpEiyg0aiXuA 1.1s linear infinite}.wn9PyoRcUdqB4tErguAA .Ad8QhrSE3GIISryPO9T7:before{border-top-color:#fff}.wn9PyoRcUdqB4tErguAA .Ad8QhrSE3GIISryPO9T7:after{border-top-color:#fff;animation-delay:.44s}@keyframes BKrYahB8a1dyv1rM5zwt{to{visibility:visible}}@keyframes G_FiHUCEH0pS_GOFLE7m{100%{transform:rotate(360deg)}}@keyframes juB6kt12QpEiyg0aiXuA{0%{border-top-color:#fff}20%{border-top-color:#fff}35%{border-top-color:#fff}60%{border-top-color:#fff}100%{border-top-color:#fff}}.REl3d1_VAR8A7b7vccdK{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:flex-start;z-index:1;padding:25px 20px;color:#fff;transition:opacity 250ms ease 0s,visibility 250ms ease 0s;opacity:.01;visibility:hidden}.REl3d1_VAR8A7b7vccdK div.ezfjx_GIDOUc2iTNUtLj{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%;font-size:18px}.REl3d1_VAR8A7b7vccdK div.F1qbAuN_fWyiu5DJ9T6P{font-size:14px}.V2GUOOkiXtNjrwoqx3bi{position:absolute;bottom:0;left:0;right:0;height:65px}._05mhNR8IvuDeKPShF6Q{position:absolute;left:20px;right:20px;bottom:56px;height:4px;cursor:pointer;background:rgba(255,255,255,.5);box-shadow:0 0 3px 0 rgba(0,0,0,.1);touch-action:none;transition:opacity 250ms ease 0s,visibility 250ms ease 0s;opacity:.01;visibility:hidden}._05mhNR8IvuDeKPShF6Q div.ZEAQM3Ac3aMIz4CxD2lj{position:absolute;left:0;height:100%;background:#fff}._05mhNR8IvuDeKPShF6Q div.bJA13Vtw9S9Ha8leReHy{position:absolute;left:0;height:100%;background:red}._05mhNR8IvuDeKPShF6Q div.bJA13Vtw9S9Ha8leReHy:before{transition-timing-function:cubic-bezier(0, 0, 0.2, 1);transition-duration:167ms;content:"";position:absolute;background-color:#fff;width:10px;height:10px;border-radius:5px;box-shadow:0 1px 1px 1px rgba(0,0,0,.4);top:50%;right:-5px;margin-top:-5px}._05mhNR8IvuDeKPShF6Q:before{content:"";width:100%;position:absolute;left:0;height:100%}._05mhNR8IvuDeKPShF6Q:hover .bJA13Vtw9S9Ha8leReHy:before{transform:scale(1.5)}.q2ybE239VmeGBKJ80hDc ._05mhNR8IvuDeKPShF6Q,._05mhNR8IvuDeKPShF6Q:hover,._05mhNR8IvuDeKPShF6Q.M95eHMAUv5CUmYBwqEl9{height:8px;bottom:54px}.SrjgM0k33V0fcCehqUDD{position:absolute;bottom:0;left:0;right:0;height:45px;display:flex;flex-direction:row;justify-content:flex-start;padding:0 20px 20px;align-items:center;z-index:10;pointer-events:all;box-sizing:border-box;color:#fff;transition:opacity 250ms ease 0s,visibility 250ms ease 0s;opacity:.01;visibility:hidden}.GLATa8hIWPCjcOXMbMd5{background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyMi4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCA3NTIgMTAyNCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNzUyIDEwMjQ7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOiNGRkZGRkY7fQ0KPC9zdHlsZT4NCjxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iNzUyLDUxMiAwLDAgMCwxMDI0ICIvPg0KPC9zdmc+DQo=);padding:0;background-color:rgba(0,0,0,0);border:none;background-repeat:no-repeat;background-position:center center;outline:none;width:24px;height:24px;background-size:15px;cursor:pointer}.GLATa8hIWPCjcOXMbMd5.wPBrzQAzd1hcjYMR9eWJ{background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyMi4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCA3ODQgMTAyNCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNzg0IDEwMjQ7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOiNGRkZGRkY7fQ0KPC9zdHlsZT4NCjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01ODIuMiwwaDkuOGMzOSwwLDY4LjMsMjkuMyw2OC4zLDY4LjN2ODg3LjVjMCwzOS0yOS4zLDY4LjMtNjguMyw2OC4zaC05LjhjLTM5LDAtNjguMy0yOS4zLTY4LjMtNjguM1Y2OC4zDQoJQzUxMy45LDI5LjMsNTQzLjIsMCw1ODIuMiwwTDU4Mi4yLDB6Ii8+DQo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTkyLjEsMGg5LjhjMzksMCw2OC4zLDI5LjMsNjguMyw2OC4zdjg4Ny41YzAsMzktMjkuMyw2OC4zLTY4LjMsNjguM2gtOS44Yy0zOSwwLTY4LjMtMjkuMy02OC4zLTY4LjNWNjguMw0KCUMxMjMuOCwyOS4zLDE1My4xLDAsMTkyLjEsMEwxOTIuMSwweiIvPg0KPC9zdmc+DQo=);background-size:14px}.iHr4_Nk75VKHQ0Iv6Bhi{background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyMi4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCA4ODAgMTAyNCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgODgwIDEwMjQ7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOiNGRkZGRkY7fQ0KPC9zdHlsZT4NCjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik04MDAuOCwwaDkuOGMzOSwwLDY4LjMsMjkuMyw2OC4zLDY4LjN2ODg3LjVjMCwzOS0yOS4zLDY4LjMtNjguMyw2OC4zaC05LjhjLTM5LDAtNjguMy0yOS4zLTY4LjMtNjguM1Y2OC4zDQoJQzczMi42LDI5LjMsNzYxLjgsMCw4MDAuOCwwTDgwMC44LDB6Ii8+DQo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMS4xLDEwMjRjMCwwLDAtMzQxLjMsMC0xMDI0YzAsMCwyNDMuOCwxNjAuOSw3MzEuNCw0ODcuNmMwLDE5LjUsMCwyNC40LDAsNDguOA0KCUM3MzIuNiw1MjEuOCw0ODguOCw2ODIuNywxLjEsMTAyNHoiLz4NCjwvc3ZnPg0K);padding:0;background-color:rgba(0,0,0,0);border:none;background-repeat:no-repeat;background-position:center center;outline:none;width:24px;height:24px;background-size:16px;margin-left:6px;cursor:pointer}.hBjbX3lq67Lm2UFGZY4i{background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyMi4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCAxMjE2IDEwMjQiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDEyMTYgMTAyNDsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4NCgkuc3Qwe2ZpbGw6I0ZGRkZGRjt9DQo8L3N0eWxlPg0KPHBhdGggY2xhc3M9InN0MCIgZD0iTTAsNzExLjloMjYzLjNMNjc3LjgsMTAyNFYwTDI2My4zLDMxMi4xSDBWNzExLjl6Ii8+DQo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNODc3LjcsMzQxLjNsLTY4LjMsNjguM2M1My42LDU4LjUsNTMuNiwxNDYuMywwLDIwNC44bDY4LjMsNjguM0M5NzAuNCw1OTAsOTcwLjQsNDM0LDg3Ny43LDM0MS4zTDg3Ny43LDM0MS4zeg0KCSIvPg0KPHBhdGggY2xhc3M9InN0MCIgZD0iTTEwODcuNCwyMDQuOGwtNzMuMSw3OGM2OC4zLDczLjEsMTAyLjQsMTY1LjgsMTAyLjQsMjYzLjNjMCwxMDIuNC0zNC4xLDE5NS0xMDIuNCwyNjMuM2w3My4xLDc4DQoJYzgyLjktOTIuNiwxMzEuNy0yMTQuNiwxMzEuNy0zNDEuM1MxMTcwLjMsMjk3LjQsMTA4Ny40LDIwNC44TDEwODcuNCwyMDQuOHoiLz4NCjwvc3ZnPg0K);padding:0;background-color:rgba(0,0,0,0);border:none;background-repeat:no-repeat;background-position:center center;outline:none;width:24px;height:24px;background-size:24px;cursor:pointer;margin-left:10px}.hBjbX3lq67Lm2UFGZY4i.YRd9QsvBWJhyMoJyrkXM{background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyMi4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCAxMjE2IDEwMjQiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDEyMTYgMTAyNDsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4NCgkuc3Qwe2ZpbGw6I0ZGRkZGRjt9DQo8L3N0eWxlPg0KPHBhdGggY2xhc3M9InN0MCIgZD0iTTAsNzExLjloMjYzLjNMNjc3LjgsMTAyNFYwTDI2My4zLDMxMi4xSDBWNzExLjl6Ii8+DQo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTE4Ny4xLDY4NC4ybC0zOC4xLDM1LjdjLTkuMyw4LjctMjMuOCw4LjItMzIuNS0xLjFMNzczLjEsMzUyLjJjLTguNy05LjMtOC4yLTIzLjgsMS4xLTMyLjVsMzguMS0zNS43DQoJYzkuMy04LjcsMjMuOC04LjIsMzIuNSwxLjFsMzQzLjUsMzY2LjZDMTE5Ni44LDY2MSwxMTk2LjMsNjc1LjYsMTE4Ny4xLDY4NC4yeiIvPg0KPHBhdGggY2xhc3M9InN0MCIgZD0iTTc3NC4xLDY4NC4ybDM4LjEsMzUuN2M5LjMsOC43LDIzLjgsOC4yLDMyLjUtMS4xbDM0My41LTM2Ni42YzguNy05LjMsOC4yLTIzLjgtMS4xLTMyLjVsLTM4LjEtMzUuNw0KCWMtOS4zLTguNy0yMy44LTguMi0zMi41LDEuMUw3NzMuMSw2NTEuOEM3NjQuNCw2NjEsNzY0LjksNjc1LjYsNzc0LjEsNjg0LjJ6Ii8+DQo8L3N2Zz4NCg==)}.RV38o6lRkhp98cjLXPRY{margin-left:10px}.IszXaM3NrgI5TNOaiGik .XEsSILaeeM5KintRuPQD,.VERvBLx1_9XMjjDomCr_ .XEsSILaeeM5KintRuPQD,.IszXaM3NrgI5TNOaiGik .REl3d1_VAR8A7b7vccdK,.VERvBLx1_9XMjjDomCr_ .REl3d1_VAR8A7b7vccdK,.IszXaM3NrgI5TNOaiGik ._05mhNR8IvuDeKPShF6Q,.VERvBLx1_9XMjjDomCr_ ._05mhNR8IvuDeKPShF6Q,.IszXaM3NrgI5TNOaiGik .SrjgM0k33V0fcCehqUDD,.VERvBLx1_9XMjjDomCr_ .SrjgM0k33V0fcCehqUDD{opacity:1;visibility:visible}.WIFsZSlRUKx6W23mOuRg .SgWToQqFfGrcMwzkaW13,.WIFsZSlRUKx6W23mOuRg .XEsSILaeeM5KintRuPQD,.WIFsZSlRUKx6W23mOuRg .REl3d1_VAR8A7b7vccdK,.WIFsZSlRUKx6W23mOuRg ._05mhNR8IvuDeKPShF6Q,.WIFsZSlRUKx6W23mOuRg .SrjgM0k33V0fcCehqUDD{transition:none;opacity:0;visibility:hidden}.frB8hfiufxr29DmA9NSe{display:none}</style><script type="text/javascript" async="" src="https://cadmus.script.ac/d1oykxszdrgjgl/script.js"></script><script type="text/javascript" async="" src="https://link.rubiconproject.com/magnite/13762.js"></script><script type="text/javascript" async="" src="https://go.affec.tv/j/6a8467d38bd85e8b944429ce?referer_url_enc=https%3A%2F%2Fbackloggd.com%2Fgames%2Flib%2Fpopular%2Fgenre%3Arole-playing-rpg%2F&amp;gdpr=0&amp;gdpr_consent="></script><script type="text/javascript" async="" src="https://edge.hyth.io/js/v1/aa005a41-fcbe-47a2-b108-ce87aa4f5f27/azerion-edge.min.js"></script><script charset="utf-8" data-webpack="admanager:chunk-34527" src="https://hb.vntsm.com/v4/live/vms/34527.js"></script><script charset="utf-8" data-webpack="admanager:chunk-73469" src="https://hb.vntsm.com/v4/live/vms/73469.js"></script><script charset="utf-8" data-webpack="admanager:chunk-84564" src="https://hb.vntsm.com/v4/live/vms/84564.js"></script><script charset="utf-8" data-webpack="admanager:chunk-65328" src="https://hb.vntsm.com/v4/live/vms/65328.js"></script><script charset="utf-8" data-webpack="admanager:chunk-33693" src="https://hb.vntsm.com/v4/live/vms/33693.js"></script><script charset="utf-8" data-webpack="admanager:chunk-25369" src="https://hb.vntsm.com/v4/live/vms/25369.js"></script><script charset="utf-8" data-webpack="admanager:chunk-53170" src="https://hb.vntsm.com/v4/live/vms/53170.js"></script><script charset="utf-8" data-webpack="admanager:chunk-63206" src="https://hb.vntsm.com/v4/live/vms/63206.js"></script><script charset="utf-8" data-webpack="admanager:chunk-41252" src="https://hb.vntsm.com/v4/live/vms/41252.js"></script><script charset="utf-8" data-webpack="admanager:chunk-62711" src="https://hb.vntsm.com/v4/live/vms/62711.js"></script><script charset="utf-8" data-webpack="admanager:chunk-98282" src="https://hb.vntsm.com/v4/live/vms/98282.js"></script><script charset="utf-8" data-webpack="admanager:chunk-44599" src="https://hb.vntsm.com/v4/live/vms/44599.js"></script><script charset="utf-8" data-webpack="admanager:chunk-52499" src="https://hb.vntsm.com/v4/live/vms/52499.js"></script><script charset="utf-8" data-webpack="admanager:chunk-98454" src="https://hb.vntsm.com/v4/live/vms/98454.js"></script><script charset="utf-8" data-webpack="admanager:chunk-22259" src="https://hb.vntsm.com/v4/live/vms/22259.js"></script></head>
+	<body class="blur-adult larger-footer    " data-authenticated="false" data-route="games#library">
+		<div class="d-none" id="main-gradient"></div>
+			<header>
+				<nav class="navbar navbar-expand-md navbar-dark " id="primary-nav">
+					<div class="container">
+							<a class="navbar-brand mr-2 my-auto py-0" href="/">Backloggd</a>
+						<ul class="navbar-nav ml-auto">
+							<li class="nav-item mr-sm-2 d-inline d-md-none">
+								<a class="nav-link d-inline mr-2" href="/games/lib/popular/">Games</a>
+								<button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+									<span class="navbar-toggler-icon"></span>
+								</button>
+							</li>
+						</ul>
+
+						<div class="collapse navbar-collapse mt-2 mt-md-0" id="navbarSupportedContent">
+							<ul class="navbar-nav ml-auto">
+									<li class="nav-item">
+										<a class="nav-link" href="/login/">Log In</a>
+									</li>
+									<li class="nav-item">
+										<a class="nav-link" href="/register/">Register</a>
+									</li>
+								<li class="nav-item d-none d-md-block mr-2">
+									<a class="nav-link" href="/games/lib/popular/">Games</a>
+								</li>
+							</ul>
+							<form class="form-inline mx-3 mx-md-0 my-2 my-md-0" data-turbo="false" action="/search" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="nlaS4oQpmA-gR01l-tXec_J7loQU2sEWP4nxGObTrO6ipN9wLFnhRDjfgal2qR3e3Fsu4xDJ_-XNkw4QynfwFw" autocomplete="off">
+								<div class="input-group">
+									<input class="form-control border-right-0 search-bar" id="nav-bar-search" type="search" placeholder="Search" aria-label="Search" name="query" autocomplete="off" data-behavior="autocomplete">
+									<span class="input-group-append mr-md-2">
+										<button class="btn border-left-0 pl-1 pr-2 search-btn" type="submit">
+											<i class="fa-solid fa-magnifying-glass"></i>
+										</button>
+									</span>
+								</div>
+</form>							<div class="row mx-0 mb-2 mb-md-0">
+								<div class="col my-auto px-0 mx-3 mx-md-0">
+								</div>
+							</div>
+						</div>
+					</div>
+				</nav>
+			</header>
+
+		<main role="main" class="main">
+			<div class="container">
+				
+<!-- Sidebar -->
+<nav class="sidebar container" id="filter-sidebar">
+    <div class="row sidebar-header mt-2">
+        <div class="col">
+            <div class="row">
+                <div class="col-auto my-auto">
+                    <h3 class="my-auto filter-title">Filters</h3>
+                </div>
+                <div class="col-auto ml-auto my-auto">
+                    <div class="btn btn-general p-0" id="dismiss">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-2">
+        </div>
+    </div>
+    <div class="filters-sidebar-form">
+        <form class="" id="filter_form" action="/filters/_games_lib_popular_" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="nlaS4oQpmA-gR01l-tXec_J7loQU2sEWP4nxGObTrO6ipN9wLFnhRDjfgal2qR3e3Fsu4xDJ_-XNkw4QynfwFw" autocomplete="off">
+            <div class="row filters-sidebar-form-content">
+                <div class="col">
+                    <div class="row">
+                        <div class="col">
+                            <div class="filter-categories">
+                                <input type="radio" name="filters[categories]" id="cat-seg-all" value="all" class="d-none">
+                                <label class="fill-in-slim" for="cat-seg-all">All</label>
+                                <input type="radio" name="filters[categories]" id="cat-seg-games" value="games" class="d-none" checked="" default="">
+                                <label class="fill-in-slim" for="cat-seg-games">Games</label>
+                                <input type="radio" name="filters[categories]" id="cat-seg-extras" value="extras" class="d-none">
+                                <label class="fill-in-slim" for="cat-seg-extras">Extras</label>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="category-type-details mb-2">
+                        <summary>Choose categories <i class="fa-solid fa-chevron-down fa-xs"></i></summary>
+                        <div class="row mt-2">
+                            <div class="col" id="category-type-options">
+                                <div class="category-type-group" data-type-group="games">
+                                        <input type="checkbox" name="filters[category][]" id="cat-main_game" value="main_game" class="d-none">
+                                        <label class="fill-in-slim" for="cat-main_game">Main Game</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-expanded_game" value="expanded_game" class="d-none">
+                                        <label class="fill-in-slim" for="cat-expanded_game">Expanded Game</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-standalone_expansion" value="standalone_expansion" class="d-none">
+                                        <label class="fill-in-slim" for="cat-standalone_expansion">Standalone Expansion</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-bundle" value="bundle" class="d-none">
+                                        <label class="fill-in-slim" for="cat-bundle">Bundle</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-remake" value="remake" class="d-none">
+                                        <label class="fill-in-slim" for="cat-remake">Remake</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-remaster" value="remaster" class="d-none">
+                                        <label class="fill-in-slim" for="cat-remaster">Remaster</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-port" value="port" class="d-none">
+                                        <label class="fill-in-slim" for="cat-port">Port</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-fork" value="fork" class="d-none">
+                                        <label class="fill-in-slim" for="cat-fork">Fork</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-mod" value="mod" class="d-none">
+                                        <label class="fill-in-slim" for="cat-mod">Mod</label>
+                                </div>
+                                <div class="category-type-group" data-type-group="extras" style="display: none;">
+                                        <input type="checkbox" name="filters[category][]" id="cat-dlc" value="dlc" class="d-none">
+                                        <label class="fill-in-slim" for="cat-dlc">DLC</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-expansion" value="expansion" class="d-none">
+                                        <label class="fill-in-slim" for="cat-expansion">Expansion</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-episode" value="episode" class="d-none">
+                                        <label class="fill-in-slim" for="cat-episode">Episode</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-season" value="season" class="d-none">
+                                        <label class="fill-in-slim" for="cat-season">Season</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-update" value="update" class="d-none">
+                                        <label class="fill-in-slim" for="cat-update">Update</label>
+                                        <input type="checkbox" name="filters[category][]" id="cat-pack_addon" value="pack_addon" class="d-none">
+                                        <label class="fill-in-slim" for="cat-pack_addon">Pack / Addon</label>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                        <div class="row">
+                            <div class="col filter-header">
+                                <p>Release Year</p>
+                            </div>
+                        </div>
+                        <div class="row filter-date-picker">
+                            <div class="col-6 pr-1">
+                                <input type="checkbox" name="filters[release]" value="upcoming" class="d-none" id="filters_release_year_upcoming">
+                                <label class="fill-in-slim w-100 text-center" for="filters_release_year_upcoming">Upcoming</label>
+                            </div>
+                            <div class="col-6 pl-1">
+                                <input type="checkbox" name="filters[release]" value="released" class="d-none" id="filters_release_year_released">
+                                <label class="fill-in-slim w-100 text-center" for="filters_release_year_released">Released</label>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" autocomplete="off" name="filters[release_year]" class="filter-release-year-date-picker backloggd-field w-100 text-center" id="release_year" placeholder="Choose a year" value="">
+                            </div>
+                        </div>
+                    <div class="row mt-3">
+                        <div class="col filter-header">
+                            <p>Genre</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <select data-controller="selectpicker" data-search="true" id="genre" data-placeholder="Choose a genre" name="filters[genre]" data-selected-value="role-playing-rpg" tabindex="-1" class="tomselected ts-hidden-accessible">
+                                	<option value="adventure">Adventure</option>
+	<option value="arcade">Arcade</option>
+	<option value="hack-and-slash-beat-em-up">Brawler</option>
+	<option value="card-and-board-game">Card &amp; Board Game</option>
+	<option value="fighting">Fighting</option>
+	<option value="indie">Indie</option>
+	<option value="moba">MOBA</option>
+	<option value="music">Music</option>
+	<option value="pinball">Pinball</option>
+	<option value="platform">Platform</option>
+	<option value="point-and-click">Point-and-Click</option>
+	<option value="puzzle">Puzzle</option>
+	<option value="quiz-trivia">Quiz/Trivia</option>
+	<option value="racing">Racing</option>
+	<option value="real-time-strategy-rts">Real Time Strategy</option>
+	
+	<option value="shooter">Shooter</option>
+	<option value="simulator">Simulator</option>
+	<option value="sport">Sport</option>
+	<option value="strategy">Strategy</option>
+	<option value="tactical">Tactical</option>
+	<option value="turn-based-strategy-tbs">Turn Based Strategy</option>
+	<option value="visual-novel">Visual Novel</option>
+
+                            <option value="role-playing-rpg">RPG</option></select><div class="ts-wrapper single plugin-checkbox_options plugin-dropdown_input full has-items"><div class="ts-control" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="genre-ts-dropdown" id="genre-ts-control" tabindex="0"><div data-value="role-playing-rpg" class="item" data-ts-item="">RPG</div><input class="items-placeholder" tabindex="-1" placeholder="Choose a genre"></div><div class="ts-dropdown single plugin-checkbox_options plugin-dropdown_input" style="display: none;"><div class="dropdown-input-wrap"><input class="dropdown-input" placeholder="Choose a genre"></div><div role="listbox" tabindex="-1" class="ts-dropdown-content" id="genre-ts-dropdown"></div></div></div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col filter-header">
+                            <p>Platform Released On</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <select data-controller="selectpicker" data-search="true" data-placeholder="Choose a platform" class="platforms-use-slug tomselected ts-hidden-accessible" id="plat-released-on" name="filters[release_platform]" data-selected-value="" tabindex="-1">
+                                        <option value="win">Windows PC</option>
+                                        <option value="mac">Mac</option>
+                                        <option value="switch">Nintendo Switch</option>
+                                        <option value="linux">Linux</option>
+                                        <option value="android">Android</option>
+                                        <option value="ios">iOS</option>
+                                        <option value="ps4--1">PlayStation 4</option>
+                                        <option value="xboxone">Xbox One</option>
+                                        <option value="browser">Web browser</option>
+                                        <option value="ps5">PlayStation 5</option>
+                                        <option value="series-x-s">Xbox Series X|S</option>
+                                        <option value="ps3">PlayStation 3</option>
+                                        <option value="arcade">Arcade</option>
+                                        <option value="ps2">PlayStation 2</option>
+                                        <option value="dos">DOS</option>
+                                        <option value="ps">PlayStation</option>
+                                        <option value="xbox360">Xbox 360</option>
+                                        <option value="steam-vr">SteamVR</option>
+                                        <option value="c64">Commodore C64/128/MAX</option>
+                                        <option value="nds">Nintendo DS</option>
+                                        <option value="psp">PlayStation Portable</option>
+                                        <option value="wii">Wii</option>
+                                        <option value="amiga">Amiga</option>
+                                        <option value="handheld">Handheld Electronic LCD</option>
+                                        <option value="zxs">ZX Spectrum</option>
+                                        <option value="gba">Game Boy Advance</option>
+                                        <option value="psvita">PlayStation Vita</option>
+                                        <option value="3ds">Nintendo 3DS</option>
+                                        <option value="snes">Super Nintendo Entertainment System</option>
+                                        <option value="acpc">Amstrad CPC</option>
+                                        <option value="wiiu">Wii U</option>
+                                        <option value="mobile">Legacy Mobile Device</option>
+                                        <option value="switch-2">Nintendo Switch 2</option>
+                                        <option value="genesis-slash-megadrive">Sega Mega Drive/Genesis</option>
+                                        <option value="nes">NES</option>
+                                        <option value="atari-st">Atari ST/STE</option>
+                                        <option value="famicom">Family Computer</option>
+                                        <option value="sfam">Super Famicom</option>
+                                        <option value="gb">Game Boy</option>
+                                        <option value="gbc">Game Boy Color</option>
+                                        <option value="meta-quest-2">Meta Quest 2</option>
+                                        <option value="n64">Nintendo 64</option>
+                                        <option value="appleii">Apple II</option>
+                                        <option value="xbox">Xbox</option>
+                                        <option value="msx">MSX</option>
+                                        <option value="e-reader-slash-card-e-reader">e-Reader / Card-e Reader</option>
+                                        <option value="saturn">Sega Saturn</option>
+                                        <option value="atari8bit">Atari 8-bit</option>
+                                        <option value="pc-9800-series">PC-9800 Series</option>
+                                        <option value="ngc">Nintendo GameCube</option>
+                                        <option value="playdate">Playdate</option>
+                                        <option value="atari2600">Atari 2600</option>
+                                        <option value="plug-and-play">Plug &amp; Play</option>
+                                        <option value="dc">Dreamcast</option>
+                                        <option value="nintendo-dsi">Nintendo DSi</option>
+                                        <option value="psvr">PlayStation VR</option>
+                                        <option value="winphone">Windows Phone</option>
+                                        <option value="psvr2">PlayStation VR2</option>
+                                        <option value="sms">Sega Master System/Mark III</option>
+                                        <option value="pc-8800-series">PC-8800 Series</option>
+                                        <option value="bbcmicro">BBC Microcomputer System</option>
+                                        <option value="meta-quest-3">Meta Quest 3</option>
+                                        <option value="oculus-quest">Oculus Quest</option>
+                                        <option value="satellaview">Satellaview</option>
+                                        <option value="stadia">Google Stadia</option>
+                                        <option value="gamegear">Sega Game Gear</option>
+                                        <option value="turbografx16--1">TurboGrafx-16/PC Engine</option>
+                                        <option value="oculus-rift">Oculus Rift</option>
+                                        <option value="sharp-x68000">Sharp X68000</option>
+                                        <option value="turbografx-16-slash-pc-engine-cd">Turbografx-16/PC Engine CD</option>
+                                        <option value="oculus-vr">Oculus VR</option>
+                                        <option value="3do">3DO Interactive Multiplayer</option>
+                                        <option value="fm-towns">FM Towns</option>
+                                        <option value="fm-7">FM-7</option>
+                                        <option value="sega-cd">Sega CD</option>
+                                        <option value="msx2">MSX2</option>
+                                        <option value="fds">Family Computer Disk System</option>
+                                        <option value="x1">Sharp X1</option>
+                                        <option value="vic-20">Commodore VIC-20</option>
+                                        <option value="ti-99">Texas Instruments TI-99</option>
+                                        <option value="trs-80">TRS-80</option>
+                                        <option value="colecovision">ColecoVision</option>
+                                        <option value="c16">Commodore 16</option>
+                                        <option value="intellivision">Intellivision</option>
+                                        <option value="amiga-cd32">Amiga CD32</option>
+                                        <option value="ouya">Ouya</option>
+                                        <option value="acorn-electron">Acorn Electron</option>
+                                        <option value="neogeoaes">Neo Geo AES</option>
+                                        <option value="philips-cdi">Philips CD-i</option>
+                                        <option value="windows-mixed-reality">Windows Mixed Reality</option>
+                                        <option value="dvd-player">DVD Player</option>
+                                        <option value="sinclair-zx81">Sinclair ZX81</option>
+                                        <option value="apple-iigs">Apple IIGS</option>
+                                        <option value="hyperscan">HyperScan</option>
+                                        <option value="trs-80-color-computer">TRS-80 Color Computer</option>
+                                        <option value="neogeomvs">Neo Geo MVS</option>
+                                        <option value="atari5200">Atari 5200</option>
+                                        <option value="sg1000">SG-1000</option>
+                                        <option value="blackberry">BlackBerry OS</option>
+                                        <option value="wonderswan">WonderSwan</option>
+                                        <option value="neo-geo-cd">Neo Geo CD</option>
+                                        <option value="lynx">Atari Lynx</option>
+                                        <option value="arduboy">Arduboy</option>
+                                        <option value="c-plus-4">Commodore Plus/4</option>
+                                        <option value="odyssey-2-slash-videopac-g7000">Odyssey 2 / Videopac G7000</option>
+                                        <option value="evercade">Evercade</option>
+                                        <option value="firetv">Amazon Fire TV</option>
+                                        <option value="legacy-computer">Legacy Computer</option>
+                                        <option value="wonderswan-color">WonderSwan Color</option>
+                                        <option value="neo-geo-pocket-color">Neo Geo Pocket Color</option>
+                                        <option value="nec-pc-6000-series">NEC PC-6000 Series</option>
+                                        <option value="jaguar">Atari Jaguar</option>
+                                        <option value="dragon-32-slash-64">Dragon 32/64</option>
+                                        <option value="atari7800">Atari 7800</option>
+                                        <option value="new-3ds">New Nintendo 3DS</option>
+                                        <option value="windows-mobile">Windows Mobile</option>
+                                        <option value="vectrex">Vectrex</option>
+                                        <option value="acorn-archimedes">Acorn Archimedes</option>
+                                        <option value="leapster">Leapster</option>
+                                        <option value="uzebox">Uzebox</option>
+                                        <option value="watara-slash-quickshot-supervision">Watara/QuickShot Supervision</option>
+                                        <option value="ngage">N-Gage</option>
+                                        <option value="leapster-explorer-slash-leadpad-explorer">Leapster Explorer/LeadPad Explorer</option>
+                                        <option value="virtualboy">Virtual Boy</option>
+                                        <option value="cpet">Commodore PET</option>
+                                        <option value="visionos">visionOS</option>
+                                        <option value="pc-fx">PC-FX</option>
+                                        <option value="g-and-w">Game &amp; Watch</option>
+                                        <option value="advanced-pico-beena">Advanced Pico Beena</option>
+                                        <option value="sega-pico">Sega Pico</option>
+                                        <option value="sharp-mz-2200">Sharp MZ-2200</option>
+                                        <option value="apple-pippin">Apple Pippin</option>
+                                        <option value="arcadia-2001">Arcadia 2001</option>
+                                        <option value="64dd">64DD</option>
+                                        <option value="sega32">Sega 32X</option>
+                                        <option value="apcw">Amstrad PCW</option>
+                                        <option value="zeebo">Zeebo</option>
+                                        <option value="vc-4000">VC 4000</option>
+                                        <option value="fairchild-channel-f">Fairchild Channel F</option>
+                                        <option value="gear-vr">Gear VR</option>
+                                        <option value="vsmile">V.Smile</option>
+                                        <option value="mega-duck-slash-cougar-boy">Mega Duck/Cougar Boy</option>
+                                        <option value="astrocade">Bally Astrocade</option>
+                                        <option value="pokemon-mini">Pokémon mini</option>
+                                        <option value="gamate">Gamate</option>
+                                        <option value="odyssey--1">Odyssey</option>
+                                        <option value="atari-jaguar-cd">Atari Jaguar CD</option>
+                                        <option value="elektor-tv-games-computer">Elektor TV Games Computer</option>
+                                        <option value="playdia">Playdia</option>
+                                        <option value="laseractive">LaserActive</option>
+                                        <option value="palm-os">Palm OS</option>
+                                        <option value="epoch-super-cassette-vision">Epoch Super Cassette Vision</option>
+                                        <option value="r-zone">R-Zone</option>
+                                        <option value="ooparts">OOParts</option>
+                                        <option value="game-dot-com">Game.com</option>
+                                        <option value="tomy-tutor-slash-pyuta-slash-grandstand-tutor">Tomy Tutor / Pyuta / Grandstand Tutor</option>
+                                        <option value="terebikko-slash-see-n-say-video-phone">Terebikko / See 'n Say Video Phone</option>
+                                        <option value="gizmondo">Gizmondo</option>
+                                        <option value="visual-memory-unit-slash-visual-memory-system">Visual Memory Unit / Visual Memory System</option>
+                                        <option value="intellivision-amico">Intellivision Amico</option>
+                                        <option value="digiblast">Digiblast</option>
+                                        <option value="pocketstation">PocketStation</option>
+                                        <option value="super-acan">Super A'Can</option>
+                                        <option value="oculus-go">Oculus Go</option>
+                                        <option value="daydream">Daydream</option>
+                                        <option value="1292-advanced-programmable-video-system">1292 Advanced Programmable Video System</option>
+                                        <option value="polymega">Polymega</option>
+                                        <option value="commodore-cdtv">Commodore CDTV</option>
+                                        <option value="thomson-mo5">Thomson MO5</option>
+                                        <option value="neo-geo-pocket">Neo Geo Pocket</option>
+                                        <option value="blu-ray-player">Blu-ray Player</option>
+                                        <option value="leaptv">LeapTV</option>
+                                        <option value="zod">Tapwave Zodiac</option>
+                                        <option value="onlive">OnLive Game System</option>
+                                        <option value="tatung-einstein">Tatung Einstein</option>
+                                        <option value="plato--1">PLATO</option>
+                                        <option value="pdp10">PDP-10</option>
+                                        <option value="duplicate-stadia">DUPLICATE Stadia</option>
+                                        <option value="pc-50x-family">PC-50X Family</option>
+                                        <option value="microvision--1">Microvision</option>
+                                        <option value="epoch-cassette-vision">Epoch Cassette Vision</option>
+                                        <option value="casio-loopy">Casio Loopy</option>
+                                        <option value="panasonic-m2">Panasonic M2</option>
+                                        <option value="supergrafx">PC Engine SuperGrafx</option>
+                                        <option value="nuon">Nuon</option>
+                                        <option value="sega-cd-32x">Sega CD 32X</option>
+                                        <option value="pdp11">PDP-11</option>
+                                        <option value="call-a-computer">Call-A-Computer time-shared mainframe computer system</option>
+                                        <option value="hyper-neo-geo-64">Hyper Neo Geo 64</option>
+                                        <option value="super-nes-cd-rom-system">Super NES CD-ROM System</option>
+                                        <option value="airconsole">AirConsole</option>
+                                        <option value="sol-20">Sol-20</option>
+                                        <option value="hp2100">HP 2100</option>
+                                        <option value="sinclair-ql">Sinclair QL</option>
+                                        <option value="microcomputer--1">Microcomputer</option>
+                                        <option value="psn">PlayStation Network</option>
+                                        <option value="ay-3-8500">AY-3-8500</option>
+                                        <option value="exidy-sorcerer">Exidy Sorcerer</option>
+                                        <option value="ay-3-8610">AY-3-8610</option>
+                                        <option value="gx4000">Amstrad GX4000</option>
+                                        <option value="ay-3-8760">AY-3-8760</option>
+                                        <option value="vc">Virtual Console</option>
+                                        <option value="panasonic-jungle">Panasonic Jungle</option>
+                                        <option value="pdp-8--1">PDP-8</option>
+                                        <option value="imlac-pds1">Imlac PDS-1</option>
+                                        <option value="cdccyber70">CDC Cyber 70</option>
+                                        <option value="edsac--1">EDSAC</option>
+                                        <option value="ay-3-8606">AY-3-8606</option>
+                                        <option value="pdp-7--1">PDP-7</option>
+                                        <option value="analogueelectronics">Analogue electronics</option>
+                                        <option value="nimrod">Ferranti Nimrod Computer</option>
+                                        <option value="gt40">DEC GT40</option>
+                                        <option value="xla">Xbox Live Arcade</option>
+                                        <option value="steam--1">SteamOS</option>
+                                        <option value="donner30">Donner Model 30</option>
+                                        <option value="pdp1">PDP-1</option>
+                                        <option value="ay-3-8605">AY-3-8605</option>
+                                        <option value="nintendo-eshop">Nintendo eShop</option>
+                                        <option value="advanced-pico-beena">Advanced Pico Beena</option>
+                                        <option value="wiiware">WiiWare</option>
+                                        <option value="ay-3-8607">AY-3-8607</option>
+                                        <option value="ay-3-8603">AY-3-8603</option>
+                                        <option value="handheld-console">Handheld Console</option>
+                                        <option value="hp3000">HP 3000</option>
+                                        <option value="ay-3-8710">AY-3-8710</option>
+                                        <option value="sdssigma7">SDS Sigma 7</option>
+                                        <option value="steam-deck">Steam Deck</option>
+                            <option value=""></option></select><div class="ts-wrapper platforms-use-slug single plugin-checkbox_options plugin-dropdown_input"><div class="ts-control" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="plat-released-on-ts-dropdown" id="plat-released-on-ts-control" tabindex="0"><input class="items-placeholder" tabindex="-1" placeholder="Choose a platform"></div><div class="ts-dropdown single plugin-checkbox_options plugin-dropdown_input" style="display: none;"><div class="dropdown-input-wrap"><input class="dropdown-input" placeholder="Choose a platform"></div><div role="listbox" tabindex="-1" class="ts-dropdown-content" id="plat-released-on-ts-dropdown"></div></div></div>
+                        </div>
+                    </div>
+                        <div class="row mt-3">
+                            <div class="col filter-header">
+                                <p>Game Rating</p>
+                            </div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col">
+                                <div class="backloggd-slider noUi-target noUi-ltr noUi-horizontal noUi-txt-dir-ltr" id="rating-range-slider"><div class="noUi-base"><div class="noUi-connects"><div class="noUi-connect" style="transform: translate(0%, 0px) scale(1, 1);"></div></div><div class="noUi-origin" style="transform: translate(-100%, 0px); z-index: 5;"><div class="noUi-handle noUi-handle-lower" data-handle="0" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0.0" aria-valuemax="5.0" aria-valuenow="0.0" aria-valuetext="0.00"><div class="noUi-touch-area"></div></div></div><div class="noUi-origin" style="transform: translate(0%, 0px); z-index: 4;"><div class="noUi-handle noUi-handle-upper" data-handle="1" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0.0" aria-valuemax="5.0" aria-valuenow="5.0" aria-valuetext="5.00"><div class="noUi-touch-area"></div></div></div></div></div>
+                                <p class="backloggd-slider-label"><i class="fa-solid fa-star"></i> <span id="rating-range-slider-vals">0.0 - 5.0</span></p>
+                                <input type="number" id="filters_rating_range_slider_min" name="filters[game_rating]" class="d-none" value="0">
+                                <input type="number" id="filters_rating_range_slider_max" name="filters[game_rating]" class="d-none" value="5">
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col filter-header">
+                                <p>Obscurity</p>
+                            </div>
+                            <div class="col-auto">
+                                <a class="button-link px-0 right-tooltip" data-tippy-content="A higher value shows games with fewer ratings">
+                                    <i class="fa-solid fa-square-question"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col-12">
+                                <div class="backloggd-slider noUi-target noUi-ltr noUi-horizontal noUi-txt-dir-ltr" id="popularity-slider"><div class="noUi-base"><div class="noUi-connects"><div class="noUi-connect" style="transform: translate(0%, 0px) scale(0, 1);"></div></div><div class="noUi-origin" style="transform: translate(-100%, 0px); z-index: 4;"><div class="noUi-handle noUi-handle-lower" data-handle="0" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0.0" aria-valuemax="100.0" aria-valuenow="0.0" aria-valuetext="0.00"><div class="noUi-touch-area"></div></div></div></div></div>
+                                <div class="row">
+                                    <div class="col-auto">
+                                        <p class="backloggd-slider-label">Popular</p>
+                                    </div>
+                                    <div class="col-auto ml-auto">
+                                        <p class="backloggd-slider-label">Niche</p>
+                                    </div>
+                                </div>
+                                <input type="number" id="filters_popularity_slider" name="filters[obscurity]" class="d-none" value="">
+                            </div>
+                        </div>
+                </div>
+            </div>
+            <div class="row filters-sidebar-actions-row mx-0">
+                <div class="col">
+                    <div class="row actions">
+                        <div class="col-auto pr-2">
+                            <a href="/games/lib/popular/" class="btn btn-general py-1 px-2 auto-tooltip" id="filters-clear" data-tippy-content="Clear filters"><i class="fa-solid fa-arrows-rotate"></i></a>
+                        </div>
+                        <div class="col pl-0">
+                            <button type="button" org_url_sort="/games/lib/popular/" class="btn btn-main py-1 games-lib w-100" name="commit" id="filters-submit">Update Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</form>    </div>
+</nav>
+
+<div class="mt-3"></div>
+
+<div class="row">
+	<div class="col" id="filter-tags">
+			<span class="subtitle-text">Filters:</span>
+				<a class="ml-1 pill pill-link-dk2-outline subtitle-text" href="/games/lib/popular/">Genre: Role Playing Rpg <i class="fa-regular fa-circle-xmark close-btn"></i></a>
+	</div>
+</div>
+
+<div class="row" id="collection-nav">
+	<div class="col-12 col-sm-auto my-auto subtitle-text mr-auto">
+		42,238 Games
+	</div>
+		<div class="col-auto pr-0 my-auto">
+			<button type="button" id="sidebarCollapse" class="btn-sort btn d-block">
+		    	<span>Apply Filters</span>
+			</button>
+		</div>
+	<div class="col-auto my-auto pr-1">
+		
+	</div>
+		<div class="col-auto" id="nav-interactables">
+			
+<div class="row h-100">
+	<ul class="nav col-auto">
+		<p class="my-auto subtitle-text sort-heading mr-1">Sort by </p>
+		<a class="my-auto top-tooltip" id="sort-direction-btn" data-tippy-content="Descending" href="/games/lib/popular:asc/genre:role-playing-rpg"><i class="fa-duotone fa-sort fa-rotate-180"></i></a>
+		<button class="btn-sort btn btn-sm dropdown-toggle py-0 px-1" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" id="user-games-sort" value="popular">
+		Popularity <i class="fa-solid fa-chevron-down fa-xs"></i>
+		</button>
+		<div class="dropdown-menu dropdown-sort">
+				<li class="nav-item">
+					<a class="nav-link " href="/games/lib/title/genre:role-playing-rpg">Game Title</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="/games/lib/trending/genre:role-playing-rpg">Trending</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="/games/lib/release/genre:role-playing-rpg">Release Date</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link current-sort" href="/games/lib/popular/genre:role-playing-rpg">Popularity</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="/games/lib/rating/genre:role-playing-rpg">Top Rated</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="/games/lib/time-played/genre:role-playing-rpg">Avg. Play Time</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="/games/lib/time-finished/genre:role-playing-rpg">Avg. Finish Time</a>
+				</li>
+		</div>
+	</ul>
+</div>
+		</div>
+</div>
+
+<div class="row show-release toggle-fade mx-n1">
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/red-dead-redemption-2/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="25076"><a href="/games/red-dead-redemption-2/">
+			</a><a href="/games/red-dead-redemption-2/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg" alt="Red Dead Redemption 2">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Red Dead Redemption 2</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/elden-ring/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="119133"><a href="/games/elden-ring/">
+			</a><a href="/games/elden-ring/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg" alt="Elden Ring">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Elden Ring</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/god-of-war--1/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="19560"><a href="/games/god-of-war--1/">
+			</a><a href="/games/god-of-war--1/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg" alt="God of War">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">God of War</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/cyberpunk-2077/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1877"><a href="/games/cyberpunk-2077/">
+			</a><a href="/games/cyberpunk-2077/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaih8.jpg" alt="Cyberpunk 2077">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Cyberpunk 2077</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/undertale/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="12517"><a href="/games/undertale/">
+			</a><a href="/games/undertale/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1t2.jpg" alt="Undertale">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Undertale</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/hades--1/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="113112"><a href="/games/hades--1/">
+			</a><a href="/games/hades--1/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob9kr.jpg" alt="Hades">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Hades</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/stardew-valley/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="17000"><a href="/games/stardew-valley/">
+			</a><a href="/games/stardew-valley/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg" alt="Stardew Valley">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Stardew Valley</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/the-witcher-3-wild-hunt/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1942"><a href="/games/the-witcher-3-wild-hunt/">
+			</a><a href="/games/the-witcher-3-wild-hunt/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg" alt="The Witcher 3: Wild Hunt">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">The Witcher 3: Wild Hunt</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/the-elder-scrolls-v-skyrim/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="472"><a href="/games/the-elder-scrolls-v-skyrim/">
+			</a><a href="/games/the-elder-scrolls-v-skyrim/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cocs1l.jpg" alt="The Elder Scrolls V: Skyrim">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">The Elder Scrolls V: Skyrim</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/dark-souls-iii/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="11133"><a href="/games/dark-souls-iii/">
+			</a><a href="/games/dark-souls-iii/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob9ed.jpg" alt="Dark Souls III">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Dark Souls III</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/terraria/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1879"><a href="/games/terraria/">
+			</a><a href="/games/terraria/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaamg.jpg" alt="Terraria">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Terraria</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/clair-obscur-expedition-33/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="305152"><a href="/games/clair-obscur-expedition-33/">
+			</a><a href="/games/clair-obscur-expedition-33/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co9gam.jpg" alt="Clair Obscur: Expedition 33">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Clair Obscur: Expedition 33</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/bloodborne/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="7334"><a href="/games/bloodborne/">
+			</a><a href="/games/bloodborne/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg" alt="Bloodborne">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Bloodborne</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/fallout-4/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="9630"><a href="/games/fallout-4/">
+			</a><a href="/games/fallout-4/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1yc6.jpg" alt="Fallout 4">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Fallout 4</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/baldurs-gate-iii/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="119171"><a href="/games/baldurs-gate-iii/">
+			</a><a href="/games/baldurs-gate-iii/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg" alt="Baldur's Gate III">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Baldur's Gate III</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/persona-5-royal/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="114283"><a href="/games/persona-5-royal/">
+			</a><a href="/games/persona-5-royal/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coclf1.jpg" alt="Persona 5 Royal">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Persona 5 Royal</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/horizon-zero-dawn/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="11156"><a href="/games/horizon-zero-dawn/">
+			</a><a href="/games/horizon-zero-dawn/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2una.jpg" alt="Horizon Zero Dawn">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Horizon Zero Dawn</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/god-of-war-ragnarok/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="112875"><a href="/games/god-of-war-ragnarok/">
+			</a><a href="/games/god-of-war-ragnarok/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg" alt="God of War Ragnarök">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">God of War Ragnarök</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/ghost-of-tsushima/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="75235"><a href="/games/ghost-of-tsushima/">
+			</a><a href="/games/ghost-of-tsushima/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg" alt="Ghost of Tsushima">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Ghost of Tsushima</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/dark-souls-remastered/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="81085"><a href="/games/dark-souls-remastered/">
+			</a><a href="/games/dark-souls-remastered/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobazz.jpg" alt="Dark Souls: Remastered">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Dark Souls: Remastered</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/borderlands-2/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1011"><a href="/games/borderlands-2/">
+			</a><a href="/games/borderlands-2/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co9ba3.jpg" alt="Borderlands 2">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Borderlands 2</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/nier-automata/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="11208"><a href="/games/nier-automata/">
+			</a><a href="/games/nier-automata/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co5pcj.jpg" alt="NieR:Automata">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">NieR:Automata</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/bioshock/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="20"><a href="/games/bioshock/">
+			</a><a href="/games/bioshock/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2mli.jpg" alt="BioShock">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">BioShock</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/fallout-new-vegas/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="16"><a href="/games/fallout-new-vegas/">
+			</a><a href="/games/fallout-new-vegas/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1u60.jpg" alt="Fallout: New Vegas">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Fallout: New Vegas</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/red-dead-redemption/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="434"><a href="/games/red-dead-redemption/">
+			</a><a href="/games/red-dead-redemption/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2lcv.jpg" alt="Red Dead Redemption">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Red Dead Redemption</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/dishonored/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="533"><a href="/games/dishonored/">
+			</a><a href="/games/dishonored/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coabgu.jpg" alt="Dishonored">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Dishonored</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/league-of-legends/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="115"><a href="/games/league-of-legends/">
+			</a><a href="/games/league-of-legends/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg" alt="League of Legends">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">League of Legends</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-emerald-version/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1517"><a href="/games/pokemon-emerald-version/">
+			</a><a href="/games/pokemon-emerald-version/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1zhr.jpg" alt="Pokémon Emerald Version">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon Emerald Version</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-firered-version/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1559"><a href="/games/pokemon-firered-version/">
+			</a><a href="/games/pokemon-firered-version/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1ziq.jpg" alt="Pokémon FireRed Version">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon FireRed Version</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/genshin-impact/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="119277"><a href="/games/genshin-impact/">
+			</a><a href="/games/genshin-impact/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coa9dy.jpg" alt="Genshin Impact">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Genshin Impact</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/dying-light/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="3042"><a href="/games/dying-light/">
+			</a><a href="/games/dying-light/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co65yq.jpg" alt="Dying Light">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Dying Light</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/vampire-survivors/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="186725"><a href="/games/vampire-survivors/">
+			</a><a href="/games/vampire-survivors/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co4bzv.jpg" alt="Vampire Survivors">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Vampire Survivors</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/hogwarts-legacy/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="136625"><a href="/games/hogwarts-legacy/">
+			</a><a href="/games/hogwarts-legacy/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaav6.jpg" alt="Hogwarts Legacy">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Hogwarts Legacy</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/dark-souls/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="2155"><a href="/games/dark-souls/">
+			</a><a href="/games/dark-souls/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1x78.jpg" alt="Dark Souls">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Dark Souls</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/final-fantasy-vii-remake/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="11169"><a href="/games/final-fantasy-vii-remake/">
+			</a><a href="/games/final-fantasy-vii-remake/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobcwt.jpg" alt="Final Fantasy VII Remake">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Final Fantasy VII Remake</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/yakuza-0/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="11397"><a href="/games/yakuza-0/">
+			</a><a href="/games/yakuza-0/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co252x.jpg" alt="Yakuza 0">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Yakuza 0</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-platinum-version/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1519"><a href="/games/pokemon-platinum-version/">
+			</a><a href="/games/pokemon-platinum-version/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co8gvp.jpg" alt="Pokémon Platinum Version">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon Platinum Version</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/marvel-rivals/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="294041"><a href="/games/marvel-rivals/">
+			</a><a href="/games/marvel-rivals/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/codcqn.jpg" alt="Marvel Rivals">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Marvel Rivals</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-go/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="12515"><a href="/games/pokemon-go/">
+			</a><a href="/games/pokemon-go/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co9gmb.jpg" alt="Pokémon Go">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon Go</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/death-stranding/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="19564"><a href="/games/death-stranding/">
+			</a><a href="/games/death-stranding/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg" alt="Death Stranding">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Death Stranding</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/fallout-3/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="15"><a href="/games/fallout-3/">
+			</a><a href="/games/fallout-3/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1ycw.jpg" alt="Fallout 3">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Fallout 3</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/dark-souls-ii-scholar-of-the-first-sin/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="8222"><a href="/games/dark-souls-ii-scholar-of-the-first-sin/">
+			</a><a href="/games/dark-souls-ii-scholar-of-the-first-sin/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobb02.jpg" alt="Dark Souls II: Scholar of the First Sin">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Dark Souls II: Scholar of the First Sin</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/assassins-creed-origins/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="28540"><a href="/games/assassins-creed-origins/">
+			</a><a href="/games/assassins-creed-origins/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1rbe.jpg" alt="Assassin's Creed Origins">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Assassin's Creed Origins</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/monster-hunter-world/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="36926"><a href="/games/monster-hunter-world/">
+			</a><a href="/games/monster-hunter-world/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1rst.jpg" alt="Monster Hunter: World">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Monster Hunter: World</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/assassins-creed-odyssey/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="103054"><a href="/games/assassins-creed-odyssey/">
+			</a><a href="/games/assassins-creed-odyssey/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2nul.jpg" alt="Assassin's Creed Odyssey">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Assassin's Creed Odyssey</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/the-sims-4/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="3212"><a href="/games/the-sims-4/">
+			</a><a href="/games/the-sims-4/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co3h3l.jpg" alt="The Sims 4">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">The Sims 4</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-legends-arceus/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="144054"><a href="/games/pokemon-legends-arceus/">
+			</a><a href="/games/pokemon-legends-arceus/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co3d03.jpg" alt="Pokémon Legends: Arceus">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon Legends: Arceus</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-black-version/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1521"><a href="/games/pokemon-black-version/">
+			</a><a href="/games/pokemon-black-version/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1z1x.jpg" alt="Pokémon Black Version">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon Black Version</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/persona-3-reload/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="252647"><a href="/games/persona-3-reload/">
+			</a><a href="/games/persona-3-reload/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coc4jz.jpg" alt="Persona 3 Reload">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Persona 3 Reload</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/assassins-creed-unity/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="5606"><a href="/games/assassins-creed-unity/">
+			</a><a href="/games/assassins-creed-unity/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1xiq.jpg" alt="Assassin's Creed Unity">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Assassin's Creed Unity</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/lies-of-p/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="148241"><a href="/games/lies-of-p/">
+			</a><a href="/games/lies-of-p/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6lxr.jpg" alt="Lies of P">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Lies of P</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/south-park-the-stick-of-truth/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1262"><a href="/games/south-park-the-stick-of-truth/">
+			</a><a href="/games/south-park-the-stick-of-truth/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1v8x.jpg" alt="South Park: The Stick of Truth">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">South Park: The Stick of Truth</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/middle-earth-shadow-of-mordor/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="3025"><a href="/games/middle-earth-shadow-of-mordor/">
+			</a><a href="/games/middle-earth-shadow-of-mordor/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co20pd.jpg" alt="Middle-earth: Shadow of Mordor">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Middle-earth: Shadow of Mordor</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/disco-elysium-the-final-cut/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="141540"><a href="/games/disco-elysium-the-final-cut/">
+			</a><a href="/games/disco-elysium-the-final-cut/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2ve1.jpg" alt="Disco Elysium: The Final Cut">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Disco Elysium: The Final Cut</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/slay-the-spire/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="40477"><a href="/games/slay-the-spire/">
+			</a><a href="/games/slay-the-spire/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1iyf.jpg" alt="Slay the Spire">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Slay the Spire</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-sword/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="37382"><a href="/games/pokemon-sword/">
+			</a><a href="/games/pokemon-sword/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1zk2.jpg" alt="Pokémon Sword">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon Sword</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/payday-2/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="2058"><a href="/games/payday-2/">
+			</a><a href="/games/payday-2/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaaqu.jpg" alt="Payday 2">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Payday 2</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/pokemon-x/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="2286"><a href="/games/pokemon-x/">
+			</a><a href="/games/pokemon-x/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1z8y.jpg" alt="Pokémon X">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Pokémon X</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/final-fantasy-vii/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="427"><a href="/games/final-fantasy-vii/">
+			</a><a href="/games/final-fantasy-vii/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2kx2.jpg" alt="Final Fantasy VII">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Final Fantasy VII</div>
+</div>
+
+
+
+			
+		</div>
+		<div class="col-cus-5 col-md-cus-6 my-2 px-1 px-md-2">
+			<a href="/games/kingdom-hearts/">				
+				
+</a><div class="card mx-auto game-cover quick-access" game_id="1219"><a href="/games/kingdom-hearts/">
+			</a><a href="/games/kingdom-hearts/" class="cover-link" data-turbo-frame="_top"></a>
+	<div class="overflow-wrapper">
+				<img class="card-img height" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co30zf.jpg" alt="Kingdom Hearts">
+		<div class="overlay"></div>
+	</div>
+		<div class="game-text-centered">Kingdom Hearts</div>
+</div>
+
+
+
+			
+		</div>
+</div>
+
+	<div class="row mx-0 mt-2">
+		<nav class="pagy nav" aria-label="Pages"><a role="link" aria-disabled="true" aria-label="Previous">‹&nbsp;Prev</a><a role="link" aria-disabled="true" aria-current="page" class="current">1</a><a href="/games/lib/popular/genre:role-playing-rpg?page=2">2</a><a href="/games/lib/popular/genre:role-playing-rpg?page=3">3</a><a href="/games/lib/popular/genre:role-playing-rpg?page=4">4</a><a href="/games/lib/popular/genre:role-playing-rpg?page=5">5</a><a role="link" aria-disabled="true" class="gap">…</a><a href="/games/lib/popular/genre:role-playing-rpg?page=704">704</a><a href="/games/lib/popular/genre:role-playing-rpg?page=2" aria-label="Next">Next&nbsp;›</a></nav>
+	</div>
+
+
+
+			</div>
+		</main>
+			<footer class="footer">
+				<div class="container my-2">
+					<div class="row mx-0">
+						<div class="col px-0">
+							<div class="row mx-0 text-muted">
+								<div class="col-auto ml-auto ml-md-0 my-auto px-0 mr-2">
+									<a href="/about/">About</a>
+								</div>
+								<div class="col-auto my-auto px-0 mr-2">
+									<a href="/contact/">Contact</a>
+								</div>
+								<div class="col-auto my-auto px-0 mr-2">
+									<a href="/backers/">Backers</a>
+								</div>
+								<div class="col-auto my-auto px-0 mr-2">
+									<a href="/roadmap/">Roadmap</a>
+								</div>
+								<div class="col-auto my-auto px-0 mr-2">
+									<a href="/about/terms-of-service/">Terms</a>
+								</div>
+								<div class="col-auto my-auto px-0 mr-auto mr-md-2">
+									<a href="/about/privacy/">Privacy</a>
+								</div>
+								<div class="col-auto px-0 social-media my-auto ml-auto d-none d-md-flex">
+									<a href="https://www.patreon.com/backloggd" target="_blank"><i class="fa-brands fa-patreon"></i></a>
+								</div>
+								<div class="col-auto ml-3 px-0 social-media my-auto d-none d-md-flex">
+									<a href="https://bsky.app/profile/backloggd.com" target="_blank"><i class="fa-brands fa-bluesky"></i></a>
+								</div>
+								<div class="col-auto ml-3 px-0 social-media my-auto d-none d-md-flex">
+									<a href="https://discord.gg/cMjGusjbwg" target="_blank"><i class="fa-brands fa-discord"></i></a>
+								</div>
+								<div class="col-auto ml-3 px-0 social-media my-auto d-none d-md-flex">
+									<a href="https://www.reddit.com/r/backloggd/" target="_blank"><i class="fa-brands fa-reddit"></i></a>
+								</div>
+								<div class="col-auto ml-3 px-0 social-media my-auto d-none d-md-flex">
+									<a href="https://www.threads.net/@backloggd.official" target="_blank"><i class="fa-brands fa-threads"></i></a>
+								</div>
+							</div>
+							<div class="row mx-0 d-flex d-md-none">
+								<div class="col-auto px-0 social-media my-auto ml-auto">
+									<a href="https://www.patreon.com/backloggd" target="_blank"><i class="fa-brands fa-patreon"></i></a>
+								</div>
+								<div class="col-auto px-0 ml-3 social-media my-auto">
+									<a href="https://bsky.app/profile/backloggd.com" target="_blank"><i class="fa-brands fa-bluesky"></i></a>
+								</div>
+								<div class="col-auto px-0 ml-3 social-media my-auto">
+									<a href="https://discord.gg/cMjGusjbwg" target="_blank"><i class="fa-brands fa-discord"></i></a>
+								</div>
+								<div class="col-auto px-0 ml-3 social-media my-auto">
+									<a href="https://www.reddit.com/r/backloggd/" target="_blank"><i class="fa-brands fa-reddit"></i></a>
+								</div>
+								<div class="col-auto px-0 ml-3 social-media my-auto mr-auto">
+									<a href="https://www.threads.net/@backloggd.official" target="_blank"><i class="fa-brands fa-threads"></i></a>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col d-md-none"></div>
+								<div class="col-auto my-auto d-none" id="nitro-gdpr-cookie-consent">
+									<button class="btn btn-small btn-general mb-1" onclick="window.__cmp('showModal');">
+										Update cookie preferences
+									</button>
+								</div>
+								<div class="col-auto my-auto d-none" id="nitro-ccpa-cookie-consent">
+									<span data-ccpa-link="1"></span>
+								</div>
+								<div class="col-auto my-auto d-none googlefc-us-states-optout">
+									<button class="btn btn-small btn-general mb-1">
+										Do Not Sell or Share My Personal Information
+									</button>
+								</div>
+								<div class="col d-md-none"></div>
+							</div>
+							<div class="row mx-0 text-muted small">
+								<div class="col-auto my-auto px-0 ml-auto ml-md-0">
+									© Backloggd LLC •
+								</div>
+								<div class="col-auto my-auto px-0 ml-1 mr-0">
+									<a href="/changelog/"><p class="my-0 ml-0">v1.18.5</p></a>
+								</div>
+								<div class="col-auto my-auto px-0 ml-1">
+									<p class="my-auto">• Powered by</p>
+								</div>
+								<div class="col-auto my-auto px-0 ml-1 igdb-logo mr-auto mr-md-0">
+									<a href="https://igdb.com" target="_blank"><p class="my-0 ml-0">IGDB</p></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</footer>
+		<!-- Dark Overlay element -->
+    	<div class="sidebar-overlay"></div>
+
+			<!-- Add A Game Modal -->
+			<div class="modal fade px-2 pr-md-0 mx-sm-auto modal-search" id="add-a-game-modal" tabindex="-1" role="dialog" aria-labelledby="add-a-game-modal" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+					<h1 class="mb-0 mb-1">Log a Game</h1>
+					<div class="modal-body p-0">
+						<form action="/search" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="nlaS4oQpmA-gR01l-tXec_J7loQU2sEWP4nxGObTrO6ipN9wLFnhRDjfgal2qR3e3Fsu4xDJ_-XNkw4QynfwFw" autocomplete="off">
+							<div class="input-group">
+								<input class="form-control py-2 border-right-0 search-bar" id="modal-game-search" type="search" placeholder="Search" aria-label="Search" name="query" autocomplete="off" data-behavior="autocomplete-search-game">
+								<span class="input-group-append">
+									<button class="btn border-left-0 pl-1 pr-2 search-btn" type="submit">
+										<i class="fa-solid fa-magnifying-glass"></i>
+									</button>
+								</span>
+							</div>
+</form>					</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row pb-2 d-none" id="cookie-banner">
+				<div class="col-auto ml-auto">
+					<p class="m-0 py-2">We use optional analytics cookies to understand how Backloggd is used. Do you allow analytics cookies?<br><a href="/about/privacy/#cookies">Our Cookie Policy</a></p>
+				</div>
+				<div class="col-auto my-auto ml-auto pr-0">
+					<button id="cookie-banner-accept" class="btn btn-main py-1">Agree</button>
+				</div>
+				<div class="col-auto my-auto">
+					<button class="btn btn-general py-1 cookie-banner-deny">Disagree</button>
+				</div>
+			</div>
+
+		<!-- Warning Dialog Modal -->
+		<div class="micro-modal micromodal-slide" id="journal-warning-modal" aria-hidden="true">
+			<div class="modal__overlay" tabindex="-1" data-micromodal-close="">
+				<div class="modal__container py-3 mx-3" role="dialog" aria-modal="true" aria-labelledby="journal-warning-title">
+					<div class="modal__content container-fluid my-0">
+						<div class="row">
+							<div class="col">
+								<h5 class="mb-0 main-header"><i class="fa-solid fa-triangle-exclamation"></i> Warning</h5>
+							</div>
+						</div>
+						<div class="row my-2">
+							<div class="col">
+								<p class="mb-0" id="warning-desc"></p>
+							</div>
+						</div>
+						<div class="row d-none" id="password-section">
+							<div class="col">
+								<p class="subtitle-text mb-1">Verify your password to continue:</p>
+								<input class="backloggd-field w-100" type="password" id="warning-verify-password">
+								<p class="subtitle-text mt-1 text-right d-none text-white" id="verify-password-incorrect">Incorrect -- try again</p>
+							</div>
+						</div>
+						<div class="row mt-3">
+							<div class="col-auto">
+								<div class="btn btn-general w-100" id="warning-abort"></div>
+							</div>
+							<div class="col-auto ml-auto pr-0">
+								<div class="btn btn-general w-100" id="warning-cancel" data-micromodal-close=""></div>
+							</div>
+							<div class="col-auto">
+								<div class="btn btn-main w-100" id="warning-save"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		
+	
+
+
+<iframe marginwidth="0" marginheight="0" scrolling="no" frameborder="0" id="18f7fabaa0b9158" width="0" height="0" src="about:blank" name="__pb_locator__" style="display: none; height: 0px; width: 0px; border: 0px;"></iframe><div class="air-datepicker-global-container" id="air-datepicker-global-container"></div><div class="autocomplete-suggestions" style="position: absolute; display: none; max-height: 300px; z-index: 9999;"></div><div class="autocomplete-suggestions" style="position: absolute; display: none; max-height: 300px; z-index: 9999;"></div><div id="draggable-live-region" aria-relevant="additions" aria-atomic="true" aria-live="assertive" role="log" style="position: fixed; width: 1px; height: 1px; top: -1px; overflow: hidden;"></div></body></html>

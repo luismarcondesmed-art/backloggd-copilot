@@ -41,14 +41,15 @@ def test_parse_when():
 async def test_sync_reads_lists_and_enriches(store):
     played = ('<div class="game-cover" data-rating="10"><a href="/games/hades--1/">'
               '<img alt="Hades"></a></div>')
-    cp, fake = make(store, pages={"/u/luis/played/added/?page=1": played,
+    cp, fake = make(store, pages={"/u/luis/games/played/by/added/?page=2": "<html></html>",
+                                  "/u/luis/games/played/by/added/": played,
                                   "/games/hades--1/": fixture_text("game_hades.html")})
     r = await cp.sync(details=5)
     assert r["counts"]["played"] == 1 and r["details_fetched"] == 1
     g = cp.library("played")[0]
     assert g["user_rating"] == 5.0 and "RPG" in g["genres"]
     assert store.get_meta("genre_slugs")["RPG"] == "role-playing-rpg"
-    assert "/u/luis/played/added/?page=2" in fake.visited  # parou na página vazia
+    assert "/u/luis/games/played/by/added/?page=2" in fake.visited  # parou na página vazia
 
 
 async def test_game_uses_cache(store):

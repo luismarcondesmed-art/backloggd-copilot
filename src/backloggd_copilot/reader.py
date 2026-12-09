@@ -11,6 +11,12 @@ from .store import Store
 Progress = Callable[[str], None]
 
 
+def list_path(username: str, list_type: str, page: int = 1) -> str:
+    """URL atual das listas (verificada em 09/12/2026). O formato antigo
+    `/u/<user>/<lista>/added/?page=N` redireciona para este, mas perde o `?page=`."""
+    return f"/u/{username}/games/{list_type}/by/added/" + (f"?page={page}" if page > 1 else "")
+
+
 async def sync_lists(session, store: Store, username: str, lists=config.LIST_TYPES,
                      max_pages: int = 60, progress: Progress | None = None) -> dict[str, int]:
     """Lê as listas do usuário página a página. Para quando uma página não traz jogos novos."""
@@ -19,7 +25,7 @@ async def sync_lists(session, store: Store, username: str, lists=config.LIST_TYP
         seen: set[str] = set()
         position = 0
         for page_no in range(1, max_pages + 1):
-            html = await session.get_html(f"/u/{username}/{list_type}/added/?page={page_no}")
+            html = await session.get_html(list_path(username, list_type, page_no))
             cards = [c for c in parse_cards(html) if c.slug not in seen]
             if not cards:
                 break

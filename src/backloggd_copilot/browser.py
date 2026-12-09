@@ -26,11 +26,22 @@ class NotLoggedInError(RuntimeError):
     """Não há sessão logada no perfil do navegador."""
 
 
+def _flag(name: str) -> bool:
+    return os.environ.get(name, "").lower() in ("1", "true", "yes")
+
+
 class BrowserSession:
-    def __init__(self, headless: bool | None = None, delay: float = 1.0):
+    """Por padrão abre uma janela real minimizada: o Backloggd (BotStopper/Anubis) rejeita o modo
+    headless, mas aceita o navegador com janela. BACKLOGGD_COPILOT_HEADED=1 mostra a janela
+    normalmente; BACKLOGGD_COPILOT_HEADLESS=1 força o modo sem janela."""
+
+    def __init__(self, headless: bool | None = None, delay: float = 1.0, minimized: bool | None = None):
         if headless is None:
-            headless = os.environ.get("BACKLOGGD_COPILOT_HEADED", "") not in ("1", "true", "yes")
+            headless = _flag("BACKLOGGD_COPILOT_HEADLESS")
+        if minimized is None:
+            minimized = not _flag("BACKLOGGD_COPILOT_HEADED")
         self.headless = headless
+        self.minimized = minimized and not headless
         self.delay = delay
         self._lock = FileLock(str(config.lock_path()), timeout=300)
         self.browser_name: str | None = None
@@ -74,6 +85,8 @@ class BrowserSession:
             "viewport": {"width": 1440, "height": 900},
             "locale": "pt-BR",
         }
+        if self.minimized:
+            opts["args"] = ["--start-minimized"]
         # Sempre o navegador padrão do sistema (nunca o Chromium embutido do Playwright),
         # a menos que você aponte outro explicitamente.
         exe = os.environ.get("BACKLOGGD_COPILOT_CHROME")

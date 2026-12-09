@@ -26,13 +26,29 @@ def test_real_game_page_is_not_blocked():
 
 
 def test_anubis_rejection_is_detected():
-    """HTML real devolvido pelo BotStopper/Anubis para /games/lib/popular/... sem login."""
+    """HTML real devolvido pelo BotStopper/Anubis ao navegador em modo headless."""
     assert looks_blocked(fixture_text("blocked_anubis.html"))
 
 
-def test_cards_synthetic_list_markup():
-    # Marcação sintética no formato observado no snekloggd; troque por fixture real de lista
-    # (scripts/save_fixtures.py <usuario>) na verificação ao vivo.
+def test_cards_real_user_list():
+    """HTML real de /u/HeavenNZX/games/played/by/added/ (deslogado: 40 por página; logado são 70)."""
+    cards = parse_cards(fixture_text("list_played.html"))
+    assert len(cards) == 40
+    assert cards[0].slug == "luigis-mansion-3" and cards[0].name == "Luigi's Mansion 3"
+    assert cards[0].game_id == 109455 and cards[0].rating == 4.0
+    assert all(c.image.startswith("https://") for c in cards)
+    assert sum(c.rating is not None for c in cards) >= 30
+    assert all(c.rating is None or 0.5 <= c.rating <= 5 for c in cards)
+
+
+def test_cards_real_popular_page():
+    """HTML real de /games/lib/popular/genre:role-playing-rpg/ (deslogado, janela minimizada)."""
+    cards = parse_cards(fixture_text("popular_rpg.html"))
+    assert len(cards) == 60
+    assert all(c.rating is None and c.game_id for c in cards)
+
+
+def test_cards_edge_cases():
     html = """
     <div class="rating-hover">
       <div class="card mx-auto game-cover" game_id="42" data-rating="9">

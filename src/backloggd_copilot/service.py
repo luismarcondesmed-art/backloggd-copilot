@@ -261,5 +261,5 @@ class Copilot:
 
 
 async def login(timeout: float = 300.0) -> str:
-    async with BrowserSession(headless=False) as s:
+    async with BrowserSession(headless=False, minimized=False) as s:
         return await s.login(timeout=timeout)

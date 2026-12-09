@@ -30,7 +30,7 @@ async def main() -> None:
 
         pages = dict(PAGES)
         if len(sys.argv) > 1:
-            pages["list_played.html"] = f"/u/{sys.argv[1]}/played/added/?page=1"
+            pages["list_played.html"] = f"/u/{sys.argv[1]}/games/played/by/added/"
         OUT.mkdir(parents=True, exist_ok=True)
         async with BrowserSession() as s:
             for name, path in pages.items():

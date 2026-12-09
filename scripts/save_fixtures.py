@@ -26,7 +26,7 @@ PAGES = {
 async def main() -> None:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         os.environ["BACKLOGGD_COPILOT_HOME"] = tmp
-        from backloggd_copilot.browser import BrowserSession
+        from backloggd_copilot.browser import BlockedError, BrowserSession
 
         pages = dict(PAGES)
         if len(sys.argv) > 1:
@@ -34,9 +34,13 @@ async def main() -> None:
         OUT.mkdir(parents=True, exist_ok=True)
         async with BrowserSession() as s:
             for name, path in pages.items():
-                html = await s.get_html(path)
+                try:
+                    html = await s.get_html(path)
+                except BlockedError as e:
+                    print(f"{name}: bloqueado ({e})")
+                    continue
                 (OUT / name).write_text(html, encoding="utf-8")
-                print(f"{name}: {len(html)} bytes ({s.page.url})")
+                print(f"{name}: {len(html)} bytes ({s.page.url}, {s.browser_name})")
 
 
 if __name__ == "__main__":

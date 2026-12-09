@@ -1,4 +1,4 @@
-"""Roda o fluxo de `logger.log_play` num Chromium de verdade contra uma página-mock local.
+"""Roda o fluxo de `logger.log_play` no navegador padrão contra uma página-mock local.
 
 A página imita só os IDs/classes que o logger usa (botão de log → Journal → calendário → modal →
 salvar). Não prova que o site real ainda tem esses seletores — isso é a verificação ao vivo.
@@ -85,11 +85,17 @@ class MockSession:
 @pytest.fixture
 async def browser():
     playwright = pytest.importorskip("playwright.async_api")
+    from backloggd_copilot import default_browser
+
+    try:
+        found = default_browser.detect()
+    except default_browser.UnsupportedBrowserError as e:
+        pytest.skip(str(e))
     async with playwright.async_playwright() as p:
         try:
-            b = await p.chromium.launch()
+            b = await p.chromium.launch(executable_path=found.executable)
         except Exception as e:  # noqa: BLE001
-            pytest.skip(f"Chromium do Playwright indisponível: {e}")
+            pytest.skip(f"Não consegui abrir o {found.name}: {e}")
         yield b
         await b.close()
 

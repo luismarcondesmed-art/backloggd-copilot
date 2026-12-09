@@ -14,6 +14,9 @@ Só Backloggd por enquanto (Letterboxd fica para depois).
 
 ## Decisões de arquitetura (já tomadas)
 - Python 3.11+, `uv`. Pacote em `src/backloggd_copilot/`.
+- **Sempre o navegador padrão do sistema** (pedido do dono), nunca o Chromium embutido do Playwright:
+  `default_browser.py` detecta o padrão (aqui: Edge) e o `browser.py` lança esse executável. Sem
+  fallback silencioso; `BACKLOGGD_COPILOT_CHROME`/`_CHANNEL` só se o dono pedir outro.
 - **Navegador real (Playwright) com perfil persistente**: o usuário faz login uma vez (`backloggd-copilot login`, janela visível). Nenhuma senha é guardada. Não implementar evasão de anti-bot (nada de spoof de TLS/fingerprint); se houver desafio, esperar/pedir execução com `BACKLOGGD_COPILOT_HEADED=1`.
 - Lock de arquivo (`filelock`) serializa o uso do perfil entre MCP e web. Abrir o navegador só durante a operação.
 - Leitura de listas/jogos por HTML (`parse.py`), cache em SQLite (`store.py`). Escrita (log) dirigindo a UI (`logger.py`).
@@ -21,7 +24,7 @@ Só Backloggd por enquanto (Letterboxd fica para depois).
 - Referências (clonar para consulta, não copiar código): `github.com/nik250dev/apploggd` (fluxo de log, seletores em `app/BackloggdMirror/Services/BackloggdBrowserService.cs`), `github.com/Uinelj/snekloggd` (parsers e URLs de listas/populares), `github.com/Qewertyy/Backloggd-API`.
 
 ## Estado atual (09/12/2026)
-Feito e testado offline (`uv run pytest`, 34 testes):
+Feito e testado offline (`uv run pytest`, 43 testes):
 - Núcleo: `config`, `parse`, `store`, `browser`, `reader`, `logger`.
 - `analysis.py`, `recommend.py`, `service.py` (fachada `Copilot`, fila `pending`), `cli.py`.
 - `mcp_server.py`: usa **mcp 2.x** (`from mcp.server.mcpserver import MCPServer`, não FastMCP). São 17
@@ -30,8 +33,8 @@ Feito e testado offline (`uv run pytest`, 34 testes):
 - Plugin: `.claude-plugin/plugin.json` (com `mcpServers` inline, sem `.mcp.json` na raiz, para não
   conflitar com o projeto), `.claude-plugin/marketplace.json`, `skills/backloggd/SKILL.md`.
 - Fixtures reais: `game_hades.html` (página de jogo, deslogado) e `blocked_anubis.html`.
-  Achados: o site usa BotStopper/Anubis e rejeitou `/games/lib/popular/...` para o Chromium
-  automatizado deslogado. Os nomes de gênero exibidos diferem dos slugs ("RPG" →
+  Achados: o site usa BotStopper/Anubis e rejeitou `/games/lib/popular/...` para o navegador
+  automatizado deslogado em segundo plano (Chromium e Edge). Os nomes de gênero exibidos diferem dos slugs ("RPG" →
   `role-playing-rpg`): o mapeamento é colhido dos links e fica em `meta.genre_slugs`.
 
 Falta:
@@ -41,7 +44,7 @@ Falta:
 3. Repo no GitHub: só com o OK do dono (`gh repo create backloggd-copilot --public --source=. --push`).
 
 ## Verificação ao vivo (obrigatória, na máquina do dono)
-- `uv sync && uv run playwright install chromium`
+- `uv sync` (não precisa de `playwright install`: usa o navegador padrão instalado)
 - `uv run backloggd-copilot login` → `sync` → conferir contagens contra o perfil.
 - Salvar HTML real de uma lista, de uma página de jogo e de populares em `tests/fixtures/` e ajustar `parse.py` se os seletores divergirem.
 - Logar uma sessão de teste curta e conferir no Backloggd; ajustar seletores do `logger.py` se necessário.

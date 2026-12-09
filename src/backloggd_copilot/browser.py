@@ -1,4 +1,4 @@
-"""Sessão de navegador real (Playwright) com perfil persistente.
+"""Sessão do seu navegador padrão (via Playwright) com perfil persistente próprio.
 
 Você faz login uma vez (`backloggd-copilot login`) e a sessão fica no perfil local. Nenhuma senha
 é guardada por este projeto. Um lock de arquivo serializa o uso do perfil entre processos
@@ -14,7 +14,7 @@ from typing import Any
 
 from filelock import FileLock
 
-from . import config
+from . import config, default_browser
 from .parse import looks_blocked
 
 
@@ -33,6 +33,7 @@ class BrowserSession:
         self.headless = headless
         self.delay = delay
         self._lock = FileLock(str(config.lock_path()), timeout=300)
+        self.browser_name: str | None = None
         self._pw: Any = None
         self._ctx: Any = None
         self.page: Any = None
@@ -73,25 +74,29 @@ class BrowserSession:
             "viewport": {"width": 1440, "height": 900},
             "locale": "pt-BR",
         }
+        # Sempre o navegador padrão do sistema (nunca o Chromium embutido do Playwright),
+        # a menos que você aponte outro explicitamente.
         exe = os.environ.get("BACKLOGGD_COPILOT_CHROME")
         channel = os.environ.get("BACKLOGGD_COPILOT_CHANNEL")
         if exe:
             opts["executable_path"] = exe
+            self.browser_name = exe
         elif channel:
             opts["channel"] = channel
+            self.browser_name = channel
+        else:
+            found = default_browser.detect()
+            opts["executable_path"] = found.executable
+            self.browser_name = found.name
+        # Perfil próprio do projeto: não mexe no perfil do seu navegador do dia a dia.
         pdir = str(config.profile_dir())
         try:
             return await self._pw.chromium.launch_persistent_context(pdir, **opts)
-        except Exception as first:
-            if exe or channel:
-                raise
-            try:  # sem o Chromium do Playwright: tenta o Chrome instalado
-                return await self._pw.chromium.launch_persistent_context(pdir, channel="chrome", **opts)
-            except Exception:
-                raise RuntimeError(
-                    "Nenhum navegador disponível. Rode `playwright install chromium` "
-                    "ou defina BACKLOGGD_COPILOT_CHROME com o caminho do Chrome."
-                ) from first
+        except Exception as e:
+            raise RuntimeError(
+                f"Não consegui abrir o {self.browser_name}: {e}. Se ele estiver travado, feche as "
+                "janelas abertas por este projeto e tente de novo."
+            ) from e
 
     # ---- navegação ----------------------------------------------------------
     async def _dismiss_consent(self) -> None:

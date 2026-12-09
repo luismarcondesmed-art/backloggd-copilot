@@ -13,9 +13,12 @@ analisa sua biblioteca, recomenda o que jogar e monta listas. Funciona de dois j
 
 ## Como funciona
 
-- O Backloggd não tem API pública. O projeto abre um **Chromium de verdade (Playwright)** com um
-  perfil persistente em `~/.backloggd-copilot/browser-profile`. Você faz login **uma vez** numa
-  janela visível; nenhuma senha é lida ou guardada por este projeto.
+- O Backloggd não tem API pública. O projeto abre o **seu navegador padrão** (via Playwright) com
+  um perfil próprio em `~/.backloggd-copilot/browser-profile`, separado do perfil que você usa no
+  dia a dia. Você faz login **uma vez** numa janela visível; nenhuma senha é lida ou guardada por
+  este projeto. O navegador padrão precisa ser baseado em Chromium (Edge, Chrome, Brave, Vivaldi,
+  Opera). Firefox e Safari não podem ser controlados assim; nesse caso, aponte outro navegador
+  com `BACKLOGGD_COPILOT_CHROME`.
 - A leitura (listas e páginas de jogo) é feita pelo HTML; o resultado fica num cache SQLite
   (`~/.backloggd-copilot/library.db`). Análises e recomendações usam só esse cache.
 - O registro de sessões dirige a interface do site (botão de log → Journal → dia → modal).
@@ -32,8 +35,7 @@ Requer [uv](https://docs.astral.sh/uv/) (ele instala o Python 3.12 sozinho).
 git clone https://github.com/<seu-usuario>/backloggd-copilot
 cd backloggd-copilot
 uv sync
-uv run playwright install chromium
-uv run backloggd-copilot login     # abre o navegador; entre na sua conta
+uv run backloggd-copilot login     # abre o seu navegador padrão; entre na sua conta
 uv run backloggd-copilot sync      # lê suas listas e busca detalhes de 40 jogos
 ```
 
@@ -117,13 +119,13 @@ fila local e pode ser reenviada com `retry` (ou pela aba Registrar).
 Situação em 09/12/2026:
 
 - **Verificado com o site real**: o parser da página de jogo (fixture real de *Hades* em
-  `tests/fixtures/`). Sem login, o site rejeitou o navegador automatizado nas páginas
-  `/games/lib/popular/...` (BotStopper/Anubis). O projeto agora detecta essa página como bloqueio
+  `tests/fixtures/`). Sem login, o site rejeitou o navegador automatizado (Chromium e Edge, em
+  segundo plano) nas páginas `/games/lib/popular/...` (BotStopper/Anubis). O projeto agora detecta essa página como bloqueio
   (fixture real em `tests/fixtures/blocked_anubis.html`).
 - **Ainda não verificado ao vivo** (depende do seu login): leitura das listas
   `/u/<usuário>/<lista>/added/`, autocomplete, a página de populares com sessão logada (então
   **Descobrir pode não funcionar**), e o fluxo de registro no diário. O fluxo de registro está
-  testado num Chromium real contra uma página-mock que imita os seletores do site, mas isso não
+  testado no navegador padrão contra uma página-mock que imita os seletores do site, mas isso não
   prova que o site ainda usa esses seletores.
 - **Não implementado**: criar listas **no** Backloggd, mudar status (playing/backlog/wishlist) e dar
   nota. As listas daqui são locais; exporte em markdown e cole numa lista criada à mão no site.
@@ -137,7 +139,8 @@ uv run python scripts/save_fixtures.py <usuario>   # salva HTML real de páginas
 
 Os dados locais ficam em `~/.backloggd-copilot` (ou em `BACKLOGGD_COPILOT_HOME`) e nunca vão para o
 repositório. Outras variáveis: `BACKLOGGD_COPILOT_HEADED=1` (mostra a janela),
-`BACKLOGGD_COPILOT_CHROME` (caminho de outro Chrome), `BACKLOGGD_COPILOT_CHANNEL` (ex.: `chrome`).
+`BACKLOGGD_COPILOT_CHROME` (caminho de outro navegador, no lugar do padrão),
+`BACKLOGGD_COPILOT_CHANNEL` (ex.: `chrome`, `msedge`).
 
 ## Créditos e licença
 

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backloggd Copilot</title>
+<style>
+:root {
+  --bg: #f6f6f3; --surface: #ffffff; --surface-2: #efefea; --text: #1c1c1a; --muted: #6b6b66;
+  --border: #e0e0da; --accent: #2f6f5e; --accent-ink: #ffffff; --warn: #a3541a; --ok: #2f6f5e;
+  --bar: #2f6f5e; --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --text: #ecece6; --muted: #9a9a93;
+    --border: #30302d; --accent: #6fc2a8; --accent-ink: #0f1a16; --warn: #e3a06b; --ok: #6fc2a8; --bar: #6fc2a8;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --text: #ecece6; --muted: #9a9a93;
+  --border: #30302d; --accent: #6fc2a8; --accent-ink: #0f1a16; --warn: #e3a06b; --ok: #6fc2a8; --bar: #6fc2a8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.bar { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.brand { font-weight: 650; letter-spacing: -.01em; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+nav button { background: none; border: 0; color: var(--muted); padding: 6px 10px; border-radius: 8px; cursor: pointer; font: inherit; }
+nav button[aria-selected="true"] { color: var(--text); background: var(--surface-2); }
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+section[hidden] { display: none; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; }
+h3 { font-size: .95rem; margin: 20px 0 8px; color: var(--muted); font-weight: 600; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+input, select, textarea, button.btn { font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+textarea { width: 100%; min-height: 70px; }
+button.btn { cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:disabled { opacity: .55; cursor: progress; }
+label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+.game { display: grid; gap: 6px; font-size: .85rem; }
+.game img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; background: var(--surface-2); }
+.game .t { font-weight: 550; color: var(--text); line-height: 1.25; }
+.muted { color: var(--muted); }
+.pill { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); margin: 2px 4px 0 0; }
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.stat b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.hbar { display: grid; grid-template-columns: minmax(90px, 160px) 1fr 44px; gap: 8px; align-items: center; font-size: .85rem; margin: 4px 0; }
+.hbar .track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.hbar .fill { height: 100%; background: var(--bar); border-radius: 99px; }
+.hbar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.pick:last-child { border-bottom: 0; }
+.score { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+#toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg);
+  padding: 10px 16px; border-radius: 8px; max-width: min(92vw, 560px); display: none; z-index: 20; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+.status-done { color: var(--ok); } .status-pending { color: var(--warn); }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+pre { white-space: pre-wrap; background: var(--surface-2); padding: 12px; border-radius: 8px; font-size: .85rem; }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <span class="brand">Backloggd Copilot</span>
+  <nav role="tablist">
+    <button role="tab" data-tab="biblioteca" aria-selected="true">Biblioteca</button>
+    <button role="tab" data-tab="registrar">Registrar</button>
+    <button role="tab" data-tab="analises">Análises</button>
+    <button role="tab" data-tab="descobrir">Descobrir</button>
+    <button role="tab" data-tab="listas">Listas</button>
+  </nav>
+  <span id="who" class="muted"></span>
+  <button class="btn" id="sync">Sincronizar</button>
+  <button class="btn" id="theme" title="Alternar tema" aria-label="Alternar tema">◐</button>
+</div></header>
+
+<main>
+<section id="biblioteca">
+  <div class="row" style="margin-bottom:16px">
+    <select id="lib-list">
+      <option value="">Todas as listas</option><option value="played">Jogados</option>
+      <option value="playing">Jogando</option><option value="backlog">Backlog</option><option value="wishlist">Wishlist</option>
+    </select>
+    <select id="lib-sort">
+      <option value="added">Mais recentes</option><option value="title">Título</option>
+      <option value="rating">Minha nota</option><option value="avg">Nota média</option><option value="year">Ano</option>
+    </select>
+    <input id="lib-q" type="search" placeholder="Filtrar por nome">
+    <span id="lib-count" class="muted"></span>
+  </div>
+  <div id="lib-grid" class="grid"></div>
+</section>
+
+<section id="registrar" hidden>
+  <div class="grid2">
+    <form id="log-form" class="card" autocomplete="off">
+      <h2>Registrar sessão</h2>
+      <div style="display:grid;gap:12px">
+        <label>Jogo <input name="game" list="game-options" required placeholder="Nome ou slug"></label>
+        <datalist id="game-options"></datalist>
+        <div class="row">
+          <label>Horas <input name="h" type="number" min="0" value="1" style="width:90px"></label>
+          <label>Minutos <input name="m" type="number" min="0" max="59" value="0" style="width:90px"></label>
+          <label>Data <input name="date" type="date"></label>
+        </div>
+        <div class="row">
+          <label class="row" style="color:var(--text)"><input type="checkbox" name="started"> Comecei agora</label>
+          <label class="row" style="color:var(--text)"><input type="checkbox" name="finished"> Terminei</label>
+        </div>
+        <label>Nota da sessão (opcional) <textarea name="note"></textarea></label>
+        <div class="row"><button class="btn primary" type="submit">Registrar no Backloggd</button></div>
+      </div>
+    </form>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Sessões</h2>
+        <button class="btn" id="retry">Reenviar pendentes</button></div>
+      <table><thead><tr><th>Data</th><th>Jogo</th><th>Tempo</th><th>Status</th><th></th></tr></thead>
+        <tbody id="plays"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="analises" hidden>
+  <div id="sum-stats" class="stats"></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h2>Distribuição das notas</h2><div id="sum-ratings"></div></div>
+    <div class="card"><h2>Média por gênero</h2><div id="sum-genre-avg"></div></div>
+    <div class="card"><h2>Gêneros</h2><div id="sum-genres"></div></div>
+    <div class="card"><h2>Plataformas</h2><div id="sum-platforms"></div></div>
+    <div class="card"><h2>Décadas</h2><div id="sum-decades"></div></div>
+    <div class="card"><h2>Seu perfil de gosto</h2><p class="muted" style="margin-top:0">Peso = (sua nota − sua média) × log(1 + nº de jogos)</p><div id="profile"></div></div>
+  </div>
+</section>
+
+<section id="descobrir" hidden>
+  <div class="grid2">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Do seu backlog</h2>
+        <label class="row" style="color:var(--text)"><input type="checkbox" id="picks-wish"> incluir wishlist</label></div>
+      <div id="picks"></div>
+    </div>
+    <div class="card">
+      <h2>Jogos novos</h2>
+      <div class="row" style="margin-bottom:12px">
+        <input id="disc-genres" placeholder="Gêneros (vazio = seus favoritos)" style="flex:1;min-width:180px">
+        <label>Obscuridade <input id="disc-obs" type="number" min="0" max="100" placeholder="—" style="width:80px"></label>
+        <button class="btn primary" id="disc-go">Buscar</button>
+      </div>
+      <div id="disc"></div>
+    </div>
+  </div>
+</section>
+
+<section id="listas" hidden>
+  <div class="grid2">
+    <form id="list-form" class="card">
+      <h2>Nova lista</h2>
+      <div style="display:grid;gap:10px">
+        <label>Nome <input name="lname" required></label>
+        <label>Descrição <input name="ldesc"></label>
+        <button class="btn primary" type="submit">Criar</button>
+      </div>
+    </form>
+    <div id="lists" style="display:grid;gap:16px"></div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LIST_PT = {played: "Jogado", playing: "Jogando", backlog: "Backlog", wishlist: "Wishlist"};
+
+function toast(msg, ms = 4000) { const t = $("#toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = "none", ms); }
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, {headers: {"Content-Type": "application/json"}, ...opts,
+    body: opts.body ? JSON.stringify(opts.body) : undefined});
+  const type = r.headers.get("content-type") || "";
+  const data = type.includes("json") ? await r.json() : await r.text();
+  if (!r.ok) throw new Error((data && data.detail) || r.statusText);
+  return data;
+}
+
+async function busy(btn, fn) { btn.disabled = true; try { return await fn(); }
+  catch (e) { toast(e.message, 7000); } finally { btn.disabled = false; } }
+
+// tema
+const savedTheme = (() => { try { return localStorage.getItem("theme"); } catch { return null; } })();
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#theme").onclick = () => {
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch {}
+};
+
+// abas
+const loaders = {};
+function show(tab) {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== tab);
+  loaders[tab]?.();
+  if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+}
+addEventListener("hashchange", () => { const t = location.hash.slice(1); if (document.getElementById(t)) show(t); });
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.tab));
+
+async function refreshStatus() {
+  const s = await api("/api/status");
+  const total = Object.values(s.counts).reduce((a, b) => a + b, 0);
+  $("#who").textContent = s.username ? `${s.username} · ${total} jogos` + (s.last_sync ? ` · sync ${s.last_sync}` : "") : "não logado";
+  return s;
+}
+
+$("#sync").onclick = (e) => busy(e.target, async () => {
+  toast("Sincronizando… o navegador roda em segundo plano.", 60000);
+  const r = await api("/api/sync", {method: "POST", body: {details: 40}});
+  toast(`Sincronizado: ${Object.entries(r.counts).map(([k, v]) => `${LIST_PT[k]} ${v}`).join(" · ")}. Detalhes: +${r.details_fetched}, faltam ${r.details_missing}.`, 8000);
+  await refreshStatus(); loaders[location.hash.slice(1) || "biblioteca"]?.();
+});
+
+// biblioteca
+function gameCard(g) {
+  const meta = [g.year, g.user_rating != null ? "★ " + g.user_rating : null].filter(Boolean).join(" · ");
+  return `<a class="game" href="https://backloggd.com/games/${esc(g.slug)}/" target="_blank" rel="noopener" style="text-decoration:none">
+    <img loading="lazy" src="${esc(g.image)}" alt="">
+    <span class="t">${esc(g.name)}</span>
+    <span class="muted">${esc(LIST_PT[g.list_type] || "")}${meta ? " · " + esc(meta) : ""}</span></a>`;
+}
+let libTimer;
+loaders.biblioteca = async () => {
+  const p = new URLSearchParams({list_type: $("#lib-list").value, sort: $("#lib-sort").value, q: $("#lib-q").value, limit: 1000});
+  const rows = await api("/api/library?" + p);
+  $("#lib-count").textContent = `${rows.length} jogos`;
+  $("#lib-grid").innerHTML = rows.length ? rows.map(gameCard).join("")
+    : `<div class="empty" style="grid-column:1/-1">Nada aqui ainda. Faça login (<code>backloggd-copilot login</code>) e clique em Sincronizar.</div>`;
+};
+["#lib-list", "#lib-sort"].forEach(s => $(s).onchange = loaders.biblioteca);
+$("#lib-q").oninput = () => { clearTimeout(libTimer); libTimer = setTimeout(loaders.biblioteca, 250); };
+
+// registrar
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+loaders.registrar = async () => {
+  const f = $("#log-form"); if (!f.date.value) { f.date.value = today(); f.date.max = today(); }
+  const [plays, playing] = await Promise.all([api("/api/plays"), api("/api/library?list_type=playing&limit=50")]);
+  $("#game-options").innerHTML = playing.map(g => `<option value="${esc(g.name)}">`).join("");
+  $("#plays").innerHTML = plays.length ? plays.map(p => `<tr>
+      <td>${esc(p.played_on)}</td><td>${esc(p.name)}</td><td>${Math.floor(p.minutes / 60)}h${String(p.minutes % 60).padStart(2, "0")}</td>
+      <td class="status-${esc(p.status)}" title="${esc(p.error || "")}">${p.status === "done" ? "enviada" : "pendente"}</td>
+      <td>${p.status === "pending" ? `<button class="btn" data-del="${p.id}" title="Descartar">✕</button>` : ""}</td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty">Nenhuma sessão registrada por aqui ainda.</td></tr>`;
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    await api("/api/plays/" + b.dataset.del, {method: "DELETE"}); loaders.registrar(); });
+};
+$("#log-form").onsubmit = (e) => { e.preventDefault(); const f = e.target;
+  busy(f.querySelector("button[type=submit]"), async () => {
+    const minutes = (+f.h.value || 0) * 60 + (+f.m.value || 0);
+    if (minutes <= 0) throw new Error("Informe a duração da sessão.");
+    toast("Registrando no Backloggd…", 60000);
+    const r = await api("/api/log", {method: "POST", body: {game: f.game.value, minutes, date: f.date.value || null,
+      started: f.started.checked, finished: f.finished.checked, note: f.note.value || null}});
+    toast(r.ok ? `Registrado: ${r.game}, ${r.date} (total do dia ${r.day_total_minutes} min).` : `Ficou pendente: ${r.error}`, 8000);
+    if (r.ok) { f.note.value = ""; f.started.checked = f.finished.checked = false; }
+    loaders.registrar();
+  }); };
+$("#retry").onclick = (e) => busy(e.target, async () => {
+  const r = await api("/api/plays/retry", {method: "POST"});
+  toast(r.retried ? `${r.results.filter(x => x.ok).length} de ${r.retried} enviadas.` : "Nada pendente."); loaders.registrar(); });
+
+// análises
+function bars(items, label, value, fmt = v => v) {
+  if (!items.length) return `<div class="empty">Sem dados. Sincronize com detalhes.</div>`;
+  const max = Math.max(...items.map(value), 0.0001);
+  return items.map(i => `<div class="hbar"><span title="${esc(label(i))}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(label(i))}</span>
+    <div class="track"><div class="fill" style="width:${Math.max(0, value(i)) / max * 100}%"></div></div><span class="v">${esc(fmt(value(i)))}</span></div>`).join("");
+}
+loaders.analises = async () => {
+  const [s, p] = await Promise.all([api("/api/summary"), api("/api/profile")]);
+  const stat = (n, l) => `<div class="card stat"><b>${esc(n ?? "—")}</b><span class="muted">${l}</span></div>`;
+  $("#sum-stats").innerHTML = stat(s.counts.played, "jogados") + stat(s.counts.playing, "jogando") + stat(s.counts.backlog, "no backlog")
+    + stat(s.counts.wishlist, "na wishlist") + stat(s.avg_rating, `nota média (${s.rated} notas)`)
+    + stat(`${s.details_coverage.enriched}/${s.details_coverage.total}`, "com detalhes");
+  $("#sum-ratings").innerHTML = bars(Object.entries(s.rating_distribution).map(([k, v]) => ({k, v})), i => "★ " + i.k, i => i.v);
+  $("#sum-genre-avg").innerHTML = bars(s.avg_by_genre, i => `${i.genre} (${i.count})`, i => i.avg, v => v.toFixed(2));
+  $("#sum-genres").innerHTML = bars(s.top_genres, i => i.name, i => i.count);
+  $("#sum-platforms").innerHTML = bars(s.top_platforms, i => i.name, i => i.count);
+  $("#sum-decades").innerHTML = bars(s.decades, i => i.name, i => i.count);
+  $("#profile").innerHTML = p.genres.length ? p.genres.slice(0, 12).map(g => `<div class="hbar"><span>${esc(g.name)}</span>
+    <div class="track"><div class="fill" style="width:${Math.min(100, Math.abs(g.weight) * 60)}%;${g.weight < 0 ? "background:var(--warn)" : ""}"></div></div>
+    <span class="v">${g.weight > 0 ? "+" : ""}${g.weight.toFixed(2)}</span></div>`).join("") : `<div class="empty">Precisa de jogos avaliados com detalhes.</div>`;
+};
+
+// descobrir
+loaders.descobrir = async () => {
+  const r = await api(`/api/picks?limit=12&wishlist=${$("#picks-wish").checked}`);
+  $("#picks").innerHTML = (r.picks.length ? r.picks.map(p => `<div class="pick">
+      <a href="https://backloggd.com/games/${esc(p.slug)}/" target="_blank" rel="noopener" class="t" style="color:var(--text);font-weight:550">${esc(p.name)}</a>
+      <span class="score">${p.score.toFixed(2)}</span>
+      <span class="muted" style="grid-column:1/-1;font-size:.85rem">${esc(p.reasons.join(" · ") || "sem sinais fortes")}</span></div>`).join("")
+    : `<div class="empty">Nada para ranquear ainda.</div>`)
+    + (r.without_details ? `<p class="muted">${r.without_details === 1 ? "1 jogo sem detalhes ficou" : r.without_details + " jogos sem detalhes ficaram"} de fora — sincronize para buscar mais.</p>` : "");
+};
+$("#picks-wish").onchange = loaders.descobrir;
+$("#disc-go").onclick = (e) => busy(e.target, async () => {
+  $("#disc").innerHTML = `<div class="empty">Buscando no Backloggd…</div>`;
+  const p = new URLSearchParams({genres: $("#disc-genres").value, limit: 12});
+  if ($("#disc-obs").value) p.set("obscurity", $("#disc-obs").value);
+  const r = await api("/api/discover?" + p);
+  $("#disc").innerHTML = `<p class="muted">Gêneros: ${esc(r.genres.join(", "))}</p>` + (r.results.length ? `<div class="grid">${r.results.map(g => `
+    <a class="game" href="https://backloggd.com/games/${esc(g.slug)}/" target="_blank" rel="noopener" style="text-decoration:none" title="${esc(g.reasons.join("\n"))}">
+      <img loading="lazy" src="${esc(g.image)}" alt=""><span class="t">${esc(g.name)}</span>
+      <span>${g.genres_matched.map(x => `<span class="pill">${esc(x)}</span>`).join("")}</span></a>`).join("")}</div>`
+    : `<div class="empty">Nenhum jogo novo encontrado.</div>`);
+});
+
+// listas
+loaders.listas = async () => {
+  const lists = await api("/api/lists");
+  $("#lists").innerHTML = lists.length ? lists.map(l => `<div class="card" data-list="${esc(l.name)}">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(l.name)}</h2>
+        <div class="row"><button class="btn" data-act="export">Exportar</button><button class="btn" data-act="delete">Apagar</button></div></div>
+      ${l.description ? `<p class="muted">${esc(l.description)}</p>` : ""}
+      <ol>${l.items.map(i => `<li>${esc(i.name || i.slug)}${i.note ? ` <span class="muted">— ${esc(i.note)}</span>` : ""}
+        <button class="btn" data-rm="${esc(i.slug)}" style="padding:0 6px;margin-left:6px" title="Remover">✕</button></li>`).join("")}</ol>
+      <form class="row" data-add><input name="game" placeholder="Adicionar jogo (nome ou slug)" style="flex:1" required>
+        <button class="btn">Adicionar</button></form>
+      <div data-out></div></div>`).join("") : `<div class="card empty">Nenhuma lista ainda.</div>`;
+  document.querySelectorAll("[data-list]").forEach(card => {
+    const name = card.dataset.list, enc = encodeURIComponent(name);
+    card.querySelector("[data-act=delete]").onclick = async () => {
+      if (!confirm(`Apagar a lista "${name}"?`)) return;
+      await api(`/api/lists/${enc}`, {method: "DELETE"}); loaders.listas(); };
+    card.querySelector("[data-act=export]").onclick = async () => {
+      const md = await api(`/api/lists/${enc}/export?format=markdown`);
+      card.querySelector("[data-out]").innerHTML = `<pre>${esc(md)}</pre>`;
+      try { await navigator.clipboard.writeText(md); toast("Markdown copiado."); } catch {} };
+    card.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
+      await api(`/api/lists/${enc}/items/${encodeURIComponent(b.dataset.rm)}`, {method: "DELETE"}); loaders.listas(); });
+    card.querySelector("[data-add]").onsubmit = (e) => { e.preventDefault();
+      busy(e.target.querySelector("button"), async () => {
+        const r = await api(`/api/lists/${enc}/items`, {method: "POST", body: {games: [e.target.game.value]}});
+        if (r.not_found.length) toast("Não encontrado: " + r.not_found.join(", "));
+        loaders.listas(); }); };
+  });
+};
+$("#list-form").onsubmit = async (e) => { e.preventDefault(); const f = e.target;
+  try { await api("/api/lists", {method: "POST", body: {name: f.lname.value, description: f.ldesc.value}});
+    f.reset(); loaders.listas(); } catch (err) { toast(err.message); } };
+
+refreshStatus().catch(e => toast(e.message));
+show(location.hash.slice(1) || "biblioteca");
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS library (
 );
 CREATE TABLE IF NOT EXISTS plays (
   id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT, name TEXT, played_on TEXT, minutes INTEGER,
-  started INTEGER DEFAULT 0, finished INTEGER DEFAULT 0, note TEXT, tags TEXT,
+  started INTEGER DEFAULT 0, finished INTEGER DEFAULT 0, note TEXT, tags TEXT, privacy TEXT,
   status TEXT DEFAULT 'pending', error TEXT, created_at REAL
 );
 CREATE TABLE IF NOT EXISTS lists (
@@ -43,6 +43,9 @@ class Store:
         self.path = str(path or config.db_path())
         with self._conn() as c:
             c.executescript(SCHEMA)
+            cols = {r["name"] for r in c.execute("PRAGMA table_info(plays)")}
+            if "privacy" not in cols:  # bancos criados antes desta coluna
+                c.execute("ALTER TABLE plays ADD COLUMN privacy TEXT")
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
@@ -96,6 +99,10 @@ class Store:
                  json.dumps(info.genres), json.dumps(info.platforms), json.dumps(info.developers),
                  info.avg_rating, info.rating_count, time.time()),
             )
+        if info.genre_slugs:
+            mapping = self.get_meta("genre_slugs", {})
+            mapping.update(info.genre_slugs)
+            self.set_meta("genre_slugs", mapping)
 
     def needs_enrichment(self, limit: int = 50, list_types: tuple[str, ...] | None = None) -> list[str]:
         q = ("SELECT DISTINCT g.slug FROM games g JOIN library l ON l.slug=g.slug "
@@ -149,15 +156,19 @@ class Store:
     # ---- sessões de jogo ----------------------------------------------------
     def add_play(self, slug: str | None, name: str, played_on: str, minutes: int, started=False,
                  finished=False, note: str | None = None, tags: list[str] | None = None,
-                 status: str = "pending") -> int:
+                 status: str = "pending", privacy: str | None = None) -> int:
         with self._conn() as c:
             cur = c.execute(
                 "INSERT INTO plays (slug, name, played_on, minutes, started, finished, note, tags, "
-                "status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "privacy, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (slug, name, played_on, minutes, int(started), int(finished), note,
-                 json.dumps(tags or []), status, time.time()),
+                 json.dumps(tags or []), privacy, status, time.time()),
             )
             return int(cur.lastrowid)
+
+    def delete_play(self, play_id: int) -> bool:
+        with self._conn() as c:
+            return c.execute("DELETE FROM plays WHERE id=?", (play_id,)).rowcount > 0
 
     def set_play_status(self, play_id: int, status: str, error: str | None = None) -> None:
         with self._conn() as c:
@@ -210,6 +221,14 @@ class Store:
                         (lst["id"],))
                 ]
         return lists
+
+    def remove_from_list(self, name: str, slug: str) -> bool:
+        with self._conn() as c:
+            row = c.execute("SELECT id FROM lists WHERE name=?", (name,)).fetchone()
+            if not row:
+                return False
+            return c.execute("DELETE FROM list_items WHERE list_id=? AND slug=?",
+                             (row["id"], slug)).rowcount > 0
 
     def delete_list(self, name: str) -> bool:
         with self._conn() as c:

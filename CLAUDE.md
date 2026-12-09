@@ -20,20 +20,25 @@ Só Backloggd por enquanto (Letterboxd fica para depois).
 - Licença **GPL-3.0** (o fluxo de log foi baseado no apploggd, GPL-3.0; parsers baseados no snekloggd, MIT). Manter créditos no README.
 - Referências (clonar para consulta, não copiar código): `github.com/nik250dev/apploggd` (fluxo de log, seletores em `app/BackloggdMirror/Services/BackloggdBrowserService.cs`), `github.com/Uinelj/snekloggd` (parsers e URLs de listas/populares), `github.com/Qewertyy/Backloggd-API`.
 
-## Estado atual
-Feito (escrito, ainda NÃO testado contra o site real):
-- `config.py`, `parse.py`, `store.py`, `browser.py`, `reader.py`, `logger.py`.
+## Estado atual (09/12/2026)
+Feito e testado offline (`uv run pytest`, 34 testes):
+- Núcleo: `config`, `parse`, `store`, `browser`, `reader`, `logger`.
+- `analysis.py`, `recommend.py`, `service.py` (fachada `Copilot`, fila `pending`), `cli.py`.
+- `mcp_server.py`: usa **mcp 2.x** (`from mcp.server.mcpserver import MCPServer`, não FastMCP). São 17
+  ferramentas, verificadas via stdio com um cliente MCP real.
+- `web/app.py` + `web/static/index.html`, conferidos no navegador com dados de exemplo.
+- Plugin: `.claude-plugin/plugin.json` (com `mcpServers` inline, sem `.mcp.json` na raiz, para não
+  conflitar com o projeto), `.claude-plugin/marketplace.json`, `skills/backloggd/SKILL.md`.
+- Fixtures reais: `game_hades.html` (página de jogo, deslogado) e `blocked_anubis.html`.
+  Achados: o site usa BotStopper/Anubis e rejeitou `/games/lib/popular/...` para o Chromium
+  automatizado deslogado. Os nomes de gênero exibidos diferem dos slugs ("RPG" →
+  `role-playing-rpg`): o mapeamento é colhido dos links e fica em `meta.genre_slugs`.
 
-Falta fazer:
-1. `analysis.py`: resumo (contagem por lista, distribuição de notas, gêneros/plataformas/décadas, média por gênero).
-2. `recommend.py`: perfil de gosto (peso por gênero = média de (nota − média do usuário) × log(1+n)); `backlog_picks` (ordenar backlog por afinidade); `discover` (candidatos de `/games/lib/popular/genre:<slug>;obscurity:<0-100>/` sem os jogos já na biblioteca, com justificativa).
-3. `service.py`: fachada `Copilot` (status, sync, summary, library, search, game, log_play com fila `pending` no SQLite se falhar, listas locais criar/exportar, recomendações).
-4. `mcp_server.py` (FastMCP, stdio): ferramentas `sync_library`, `library_summary`, `list_games`, `search_game`, `get_game`, `log_play`, `pending_logs`, `taste_profile`, `recommend_from_backlog`, `discover_games`, `create_list`, `add_to_list`, `export_list`, `ideas_context`.
-5. `web/app.py` (FastAPI) + `web/static/index.html`: UI minimalista em pt-BR (abas Biblioteca, Registrar, Análises, Descobrir, Listas), tema claro/escuro, sem framework pesado; endpoints `/api/*`.
-6. `cli.py`: `login`, `sync`, `web`, `mcp`, `log`.
-7. Plugin do Claude: `.claude-plugin/plugin.json`, `.mcp.json` (comando `uv run --directory … backloggd-copilot-mcp`), `skills/backloggd/SKILL.md` (como usar as ferramentas, tom, fluxo de recomendação).
-8. Testes (`pytest`): parsers com fixtures HTML **reais** salvas de páginas públicas; store; análise/recomendação; aritmética do log; API web com `TestClient`; fluxo do `logger.py` contra uma página-mock local.
-9. README (instalação, login, uso no Claude Code, uso web, limites), `git commit`, criar repo no GitHub (`gh repo create backloggd-copilot --public --source=. --push`).
+Falta:
+1. Verificação ao vivo (abaixo). Depende do login do dono.
+2. Fixture real de lista (`uv run python scripts/save_fixtures.py <usuario>`) para trocar o teste
+   sintético de `parse_cards`.
+3. Repo no GitHub: só com o OK do dono (`gh repo create backloggd-copilot --public --source=. --push`).
 
 ## Verificação ao vivo (obrigatória, na máquina do dono)
 - `uv sync && uv run playwright install chromium`

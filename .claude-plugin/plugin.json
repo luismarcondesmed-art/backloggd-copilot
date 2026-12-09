@@ -1,0 +1,14 @@
+{
+  "name": "backloggd-copilot",
+  "version": "0.1.0",
+  "description": "Copiloto do Backloggd: registra sessões de jogo no diário, analisa sua biblioteca, recomenda jogos e monta listas.",
+  "author": { "name": "Luis" },
+  "license": "GPL-3.0-or-later",
+  "keywords": ["backloggd", "games", "recommendations", "mcp"],
+  "mcpServers": {
+    "backloggd": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "${CLAUDE_PLUGIN_ROOT}", "backloggd-copilot-mcp"]
+    }
+  }
+}

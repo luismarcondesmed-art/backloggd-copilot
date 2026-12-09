@@ -37,6 +37,7 @@ class GameInfo:
     image: str = ""
     loggable: bool = True
     base_game_slug: str | None = None
+    genre_slugs: dict[str, str] = field(default_factory=dict)  # "RPG" → "role-playing-rpg"
 
 
 def _slug_from_href(href: str) -> str:
@@ -129,6 +130,11 @@ def parse_game_page(html: str, slug: str) -> GameInfo:
         return out
 
     genres = uniq('a[href*="genre:"]')
+    genre_slugs: dict[str, str] = {}
+    for a in soup.select('a[href*="genre:"]'):
+        m = re.search(r"genre:([a-z0-9-]+)", str(a.get("href", "")))
+        if m and a.get_text(strip=True):
+            genre_slugs.setdefault(a.get_text(strip=True), m.group(1))
     platforms = uniq('a[href*="release_platform:"]')
     developers = uniq('.game-subtitle a[href*="/company/"]')
 
@@ -142,6 +148,7 @@ def parse_game_page(html: str, slug: str) -> GameInfo:
         slug=slug, name=name, game_id=game_id, year=year, genres=genres, platforms=platforms,
         developers=developers, avg_rating=avg, rating_count=count, description=description,
         image=image, loggable=loggable, base_game_slug=None if loggable else base_slug,
+        genre_slugs=genre_slugs,
     )
 
 
@@ -160,5 +167,6 @@ def parse_autocomplete(payload: str | dict) -> list[dict]:
 def looks_blocked(html: str) -> bool:
     """Heurística: a página é um desafio/bloqueio anti-bot e não o site de verdade."""
     head = html[:6000].lower()
-    markers = ("checking your browser", "bunny shield", "just a moment", "captcha", "access denied")
+    markers = ("checking your browser", "bunny shield", "just a moment", "captcha", "access denied",
+               "anubis", "botstopper", "within.website")
     return any(m in head for m in markers) and "game-cover" not in html and "welcome-banner" not in html

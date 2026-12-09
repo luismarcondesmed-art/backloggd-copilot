@@ -1,1 +1,148 @@
-# backloggd-copilot
+# Backloggd Copilot
+
+Copiloto pessoal para o [Backloggd](https://backloggd.com): registra sessões de jogo no seu diário,
+analisa sua biblioteca, recomenda o que jogar e monta listas. Funciona de dois jeitos:
+
+- **Chatbot**: servidor MCP + plugin do Claude Code / Claude Desktop ("joguei 1h30 de Hades ontem",
+  "o que eu jogo hoje com 40 minutos?", "monta uma lista de metroidvanias curtos").
+- **Web local**: interface minimalista em `http://127.0.0.1:8765` com abas Biblioteca, Registrar,
+  Análises, Descobrir e Listas, tema claro/escuro.
+
+> Projeto não oficial, sem relação com o Backloggd. Ele usa a sua própria conta, num navegador
+> real, no seu computador.
+
+## Como funciona
+
+- O Backloggd não tem API pública. O projeto abre um **Chromium de verdade (Playwright)** com um
+  perfil persistente em `~/.backloggd-copilot/browser-profile`. Você faz login **uma vez** numa
+  janela visível; nenhuma senha é lida ou guardada por este projeto.
+- A leitura (listas e páginas de jogo) é feita pelo HTML; o resultado fica num cache SQLite
+  (`~/.backloggd-copilot/library.db`). Análises e recomendações usam só esse cache.
+- O registro de sessões dirige a interface do site (botão de log → Journal → dia → modal).
+- Um lock de arquivo impede que o MCP e a web usem o perfil ao mesmo tempo. O navegador só fica
+  aberto durante cada operação.
+- Não há evasão de anti-bot. Se o site responder com desafio/bloqueio, a operação falha com
+  `BlockedError`; rode com `BACKLOGGD_COPILOT_HEADED=1` para ver a janela.
+
+## Instalação
+
+Requer [uv](https://docs.astral.sh/uv/) (ele instala o Python 3.12 sozinho).
+
+```powershell
+git clone https://github.com/<seu-usuario>/backloggd-copilot
+cd backloggd-copilot
+uv sync
+uv run playwright install chromium
+uv run backloggd-copilot login     # abre o navegador; entre na sua conta
+uv run backloggd-copilot sync      # lê suas listas e busca detalhes de 40 jogos
+```
+
+Rode `sync` de novo (ou `sync --details 200`) para completar os detalhes (gênero, plataforma, nota
+média) dos jogos. As recomendações ficam melhores quanto mais jogos com nota e detalhes.
+
+## Uso no Claude Code / Claude Desktop
+
+**Como plugin do Claude Code** (traz o servidor MCP e a skill `backloggd`):
+
+```
+/plugin marketplace add C:\caminho\para\backloggd-copilot
+/plugin install backloggd-copilot@backloggd-copilot
+```
+
+**Só o servidor MCP** (Claude Code):
+
+```powershell
+claude mcp add backloggd -- uv run --quiet --directory C:\caminho\para\backloggd-copilot backloggd-copilot-mcp
+```
+
+No Claude Desktop, adicione ao `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "backloggd": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "C:\\caminho\\para\\backloggd-copilot", "backloggd-copilot-mcp"]
+    }
+  }
+}
+```
+
+### Ferramentas MCP
+
+| Ferramenta | O que faz |
+|---|---|
+| `status` | usuário, contagens, último sync, sessões pendentes |
+| `sync_library` | atualiza o cache a partir do Backloggd (abre o navegador) |
+| `library_summary` | contagens, distribuição de notas, gêneros, plataformas, décadas, média por gênero |
+| `list_games` | lista jogos do cache com filtro e ordenação |
+| `search_game` / `get_game` | busca por nome (autocomplete do site) e detalhes de um jogo |
+| `log_play` | registra uma sessão no diário (soma ao tempo já registrado no dia) |
+| `pending_logs` / `retry_pending` | sessões que falharam ao enviar e reenvio |
+| `taste_profile` | peso por gênero/estúdio a partir das suas notas |
+| `recommend_from_backlog` | backlog (e wishlist) ordenados por afinidade, com motivos |
+| `discover_games` | jogos populares nos seus gêneros favoritos que você ainda não tem |
+| `ideas_context` | pacote de contexto para o assistente sugerir o que jogar agora |
+| `create_list` / `add_to_list` / `get_lists` / `export_list` | listas locais (markdown, csv, json) |
+
+## Uso pela web
+
+```powershell
+uv run backloggd-copilot web       # http://127.0.0.1:8765
+```
+
+## Linha de comando
+
+```powershell
+uv run backloggd-copilot status
+uv run backloggd-copilot log "Hades" 90 --date ontem --note "chegou no Elysium"
+uv run backloggd-copilot retry
+```
+
+`--date` aceita `hoje`, `ontem`, `AAAA-MM-DD` ou `DD/MM/AAAA`. Se o envio falhar, a sessão fica na
+fila local e pode ser reenviada com `retry` (ou pela aba Registrar).
+
+## Recomendações: a conta
+
+- **Perfil de gosto**: para cada gênero, `peso = média(sua nota − sua média) × ln(1 + n)`, usando os
+  jogos "played" com nota. Gêneros que você avalia acima da sua média ficam positivos; `n` grande
+  dá mais confiança.
+- **Do backlog**: soma dos pesos dos gêneros do jogo ÷ √(nº de gêneros), + metade do peso do
+  estúdio (se positivo), + `0,4 × (média da comunidade − 3)`.
+- **Descobrir**: páginas de populares por gênero (`/games/lib/popular/genre:<slug>/`), sem os
+  jogos que já estão na sua biblioteca.
+
+## Limites e o que ainda não foi verificado
+
+Situação em 09/12/2026:
+
+- **Verificado com o site real**: o parser da página de jogo (fixture real de *Hades* em
+  `tests/fixtures/`). Sem login, o site rejeitou o navegador automatizado nas páginas
+  `/games/lib/popular/...` (BotStopper/Anubis). O projeto agora detecta essa página como bloqueio
+  (fixture real em `tests/fixtures/blocked_anubis.html`).
+- **Ainda não verificado ao vivo** (depende do seu login): leitura das listas
+  `/u/<usuário>/<lista>/added/`, autocomplete, a página de populares com sessão logada (então
+  **Descobrir pode não funcionar**), e o fluxo de registro no diário. O fluxo de registro está
+  testado num Chromium real contra uma página-mock que imita os seletores do site, mas isso não
+  prova que o site ainda usa esses seletores.
+- **Não implementado**: criar listas **no** Backloggd, mudar status (playing/backlog/wishlist) e dar
+  nota. As listas daqui são locais; exporte em markdown e cole numa lista criada à mão no site.
+
+## Desenvolvimento
+
+```powershell
+uv run pytest
+uv run python scripts/save_fixtures.py <usuario>   # salva HTML real de páginas públicas em tests/fixtures/
+```
+
+Os dados locais ficam em `~/.backloggd-copilot` (ou em `BACKLOGGD_COPILOT_HOME`) e nunca vão para o
+repositório. Outras variáveis: `BACKLOGGD_COPILOT_HEADED=1` (mostra a janela),
+`BACKLOGGD_COPILOT_CHROME` (caminho de outro Chrome), `BACKLOGGD_COPILOT_CHANNEL` (ex.: `chrome`).
+
+## Créditos e licença
+
+- Fluxo de registro baseado no [apploggd](https://github.com/nik250dev/apploggd) (GPL-3.0).
+- Parsers e URLs de listas/populares baseados no [snekloggd](https://github.com/Uinelj/snekloggd) (MIT).
+- Referência adicional: [Backloggd-API](https://github.com/Qewertyy/Backloggd-API).
+
+Licença: [GPL-3.0-or-later](LICENSE).

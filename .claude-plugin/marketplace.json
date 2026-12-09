@@ -1,0 +1,11 @@
+{
+  "name": "backloggd-copilot",
+  "owner": { "name": "Luis" },
+  "plugins": [
+    {
+      "name": "backloggd-copilot",
+      "source": "./",
+      "description": "Copiloto do Backloggd: log de sessões, análises, recomendações e listas."
+    }
+  ]
+}

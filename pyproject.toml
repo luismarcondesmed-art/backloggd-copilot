@@ -9,7 +9,7 @@ dependencies = [
     "beautifulsoup4>=4.12",
     "fastapi>=0.110",
     "filelock>=3.13",
-    "mcp>=1.2",
+    "mcp>=2.3,<3",
     "playwright>=1.45",
     "uvicorn>=0.29",
 ]
@@ -30,4 +30,5 @@ packages = ["src/backloggd_copilot"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]

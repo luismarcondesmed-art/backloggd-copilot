@@ -111,7 +111,7 @@ async def run_flow(browser, existing: dict, **kwargs):
             await route.fulfill(status=200, content_type="text/html", body=html)
 
     await page.route("https://backloggd.com/**", handle)
-    page.set_default_timeout(5000)
+    page.set_default_timeout(30000)  # igual ao BrowserSession: o Edge às vezes demora a responder
     result = await logger.log_play(MockSession(page), "test-game", **kwargs)
     saved = await page.evaluate("window.saved")
     flags = await page.evaluate("window.lastFlags")

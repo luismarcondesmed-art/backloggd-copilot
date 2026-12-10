@@ -47,8 +47,12 @@ Verificação ao vivo **concluída** em 09/12/2026 (usuário HeavenNZX, Edge):
   (`meta.genre_slugs`).
 - Bug corrigido: `FileLock` precisa de `thread_local=False` (adquirido em `to_thread`).
 
-Falta:
-1. Repo no GitHub: só com o OK do dono (`gh repo create backloggd-copilot --public --source=. --push`).
+Repositório: https://github.com/luismarcondesmed-art/backloggd-copilot (**privado**, por escolha do
+dono). Não torne público sem pedir.
+
+Melhorias conhecidas (não feitas):
+- `backlog_picks` trata como novos os jogos que estão no backlog **e** em "played".
+- `developers` pega também a publicadora (ex.: Sony), o que infla o peso de estúdio.
 
 ## Verificação ao vivo (obrigatória, na máquina do dono)
 - `uv sync` (não precisa de `playwright install`: usa o navegador padrão instalado)

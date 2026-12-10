@@ -43,7 +43,9 @@ class BrowserSession:
         self.headless = headless
         self.minimized = minimized and not headless
         self.delay = delay
-        self._lock = FileLock(str(config.lock_path()), timeout=300)
+        # thread_local=False: o lock é adquirido numa thread (asyncio.to_thread) e liberado no loop;
+        # com o padrão thread-local a liberação não acontecia e a 2ª sessão do processo travava.
+        self._lock = FileLock(str(config.lock_path()), timeout=300, thread_local=False)
         self.browser_name: str | None = None
         self._pw: Any = None
         self._ctx: Any = None

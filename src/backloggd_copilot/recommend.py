@@ -17,6 +17,7 @@ from .parse import parse_cards
 from .store import Store
 
 COMMUNITY_WEIGHT = 0.4  # peso da nota média da comunidade (0-5) em torno de 3.0
+MIN_EVIDENCE = 3  # nº mínimo de jogos avaliados para um gênero guiar o "descobrir"
 
 
 def genre_slug(name: str, mapping: dict[str, str] | None = None) -> str | None:
@@ -139,11 +140,15 @@ async def discover(session, store: Store, genres: list[str] | None = None,
                 name = next((n for n in by_name if genre_slug(n, mapping) == slug), g)
                 targets.append((slug, name, by_name.get(name)))
     else:
-        for g in profile["genres"]:
-            slug = genre_slug(g["name"], mapping)
-            if slug and g["weight"] > 0:
-                targets.append((slug, g["name"], g))
-            if len(targets) >= 3:
+        # Prefere gêneros com evidência (≥ MIN_EVIDENCE jogos avaliados); se não houver, aceita menos.
+        for min_count in (MIN_EVIDENCE, 1):
+            for g in profile["genres"]:
+                slug = genre_slug(g["name"], mapping)
+                if slug and g["weight"] > 0 and g["count"] >= min_count:
+                    targets.append((slug, g["name"], g))
+                if len(targets) >= 3:
+                    break
+            if targets:
                 break
     if not targets:
         targets = [("", "populares em geral", None)]
@@ -162,9 +167,10 @@ async def discover(session, store: Store, genres: list[str] | None = None,
                 entry["genres_matched"].append(name)
                 if data:
                     entry["score"] += data["weight"]
+                    n = data["count"]
                     entry["reasons"].append(
                         f"popular em {name}, gênero que você avalia {data['avg_delta']:+.1f} "
-                        f"em relação à sua média ({data['count']} jogos)")
+                        f"em relação à sua média ({n} {'jogo' if n == 1 else 'jogos'})")
                 else:
                     entry["reasons"].append(f"popular em {name}")
     results = sorted(found.values(), key=lambda e: (-len(e["genres_matched"]), -e["score"]))

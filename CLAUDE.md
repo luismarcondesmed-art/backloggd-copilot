@@ -24,7 +24,7 @@ Só Backloggd por enquanto (Letterboxd fica para depois).
 - Referências (clonar para consulta, não copiar código): `github.com/nik250dev/apploggd` (fluxo de log, seletores em `app/BackloggdMirror/Services/BackloggdBrowserService.cs`), `github.com/Uinelj/snekloggd` (parsers e URLs de listas/populares), `github.com/Qewertyy/Backloggd-API`.
 
 ## Estado atual (09/12/2026)
-Feito e testado offline (`uv run pytest`, 43 testes):
+Feito e testado (`uv run pytest`, 46 testes):
 - Núcleo: `config`, `parse`, `store`, `browser`, `reader`, `logger`.
 - `analysis.py`, `recommend.py`, `service.py` (fachada `Copilot`, fila `pending`), `cli.py`.
 - `mcp_server.py`: usa **mcp 2.x** (`from mcp.server.mcpserver import MCPServer`, não FastMCP). São 17
@@ -32,16 +32,23 @@ Feito e testado offline (`uv run pytest`, 43 testes):
 - `web/app.py` + `web/static/index.html`, conferidos no navegador com dados de exemplo.
 - Plugin: `.claude-plugin/plugin.json` (com `mcpServers` inline, sem `.mcp.json` na raiz, para não
   conflitar com o projeto), `.claude-plugin/marketplace.json`, `skills/backloggd/SKILL.md`.
-- Fixtures reais: `game_hades.html` (página de jogo, deslogado) e `blocked_anubis.html`.
-  Achados: o site usa BotStopper/Anubis e rejeitou `/games/lib/popular/...` para o navegador
-  automatizado deslogado em segundo plano (Chromium e Edge). Os nomes de gênero exibidos diferem dos slugs ("RPG" →
-  `role-playing-rpg`): o mapeamento é colhido dos links e fica em `meta.genre_slugs`.
+- Fixtures reais (salvas deslogado): página de jogo, lista "played", populares e a rejeição do Anubis.
+
+Verificação ao vivo **concluída** em 09/12/2026 (usuário HeavenNZX, Edge):
+- Anti-bot (BotStopper/Anubis) rejeita headless em tudo; aceita janela real. Padrão: janela
+  minimizada (`--start-minimized`); `HEADED=1` mostra, `HEADLESS=1` força headless.
+- URL das listas: `/u/<user>/games/<lista>/by/added/?page=N` (o formato antigo perde `?page=`).
+  Logado são 70 jogos por página; deslogado, 40.
+- Sync bate com o "Showing N games" do site (played 168, backlog 86, playing 3).
+- Autocomplete, populares por gênero e `obscurity` funcionam logado e com janela.
+- `logger.log_play` registrou 15 min de Dying Light: The Beast em 09/12/2026 e a sessão apareceu
+  no Journal, sem ajuste de seletores.
+- Nomes de gênero exibidos ≠ slugs ("RPG" → `role-playing-rpg`): o mapeamento vem dos links
+  (`meta.genre_slugs`).
+- Bug corrigido: `FileLock` precisa de `thread_local=False` (adquirido em `to_thread`).
 
 Falta:
-1. Verificação ao vivo (abaixo). Depende do login do dono.
-2. Fixture real de lista (`uv run python scripts/save_fixtures.py <usuario>`) para trocar o teste
-   sintético de `parse_cards`.
-3. Repo no GitHub: só com o OK do dono (`gh repo create backloggd-copilot --public --source=. --push`).
+1. Repo no GitHub: só com o OK do dono (`gh repo create backloggd-copilot --public --source=. --push`).
 
 ## Verificação ao vivo (obrigatória, na máquina do dono)
 - `uv sync` (não precisa de `playwright install`: usa o navegador padrão instalado)

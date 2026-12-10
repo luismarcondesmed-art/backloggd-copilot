@@ -24,8 +24,11 @@ analisa sua biblioteca, recomenda o que jogar e monta listas. Funciona de dois j
 - O registro de sessões dirige a interface do site (botão de log → Journal → dia → modal).
 - Um lock de arquivo impede que o MCP e a web usem o perfil ao mesmo tempo. O navegador só fica
   aberto durante cada operação.
+- O navegador abre numa janela real **minimizada** (o site rejeita o modo headless).
+  `BACKLOGGD_COPILOT_HEADED=1` mostra a janela normalmente; `BACKLOGGD_COPILOT_HEADLESS=1` força
+  o modo sem janela.
 - Não há evasão de anti-bot. Se o site responder com desafio/bloqueio, a operação falha com
-  `BlockedError`; rode com `BACKLOGGD_COPILOT_HEADED=1` para ver a janela.
+  `BlockedError`.
 
 ## Instalação
 
@@ -114,19 +117,24 @@ fila local e pode ser reenviada com `retry` (ou pela aba Registrar).
 - **Descobrir**: páginas de populares por gênero (`/games/lib/popular/genre:<slug>/`), sem os
   jogos que já estão na sua biblioteca.
 
-## Limites e o que ainda não foi verificado
+## Limites e o que foi verificado
 
-Situação em 09/12/2026:
+Verificado no site real em 09/12/2026, com Microsoft Edge:
 
-- **Verificado com o site real**: o parser da página de jogo (fixture real de *Hades* em
-  `tests/fixtures/`). Sem login, o site rejeitou o navegador automatizado (Chromium e Edge, em
-  segundo plano) nas páginas `/games/lib/popular/...` (BotStopper/Anubis). O projeto agora detecta essa página como bloqueio
-  (fixture real em `tests/fixtures/blocked_anubis.html`).
-- **Ainda não verificado ao vivo** (depende do seu login): leitura das listas
-  `/u/<usuário>/<lista>/added/`, autocomplete, a página de populares com sessão logada (então
-  **Descobrir pode não funcionar**), e o fluxo de registro no diário. O fluxo de registro está
-  testado no navegador padrão contra uma página-mock que imita os seletores do site, mas isso não
-  prova que o site ainda usa esses seletores.
+- **Leitura das listas** (`/u/<usuário>/games/<lista>/by/added/?page=N`): as contagens batem com o
+  "Showing N games" do site. O formato antigo das URLs redireciona e perde a paginação.
+- **Página de jogo, autocomplete, populares por gênero e filtro de obscuridade.**
+- **Registro no diário**: uma sessão de 15 min foi registrada e apareceu no Journal.
+- **Anti-bot**: o site (BotStopper/Anubis) **rejeita o modo headless**, mas aceita o navegador com
+  janela. Por isso o padrão é uma janela real que abre **minimizada**. Se o site mudar e passar a
+  bloquear também isso, as operações falham com `BlockedError`; não há tentativa de contornar.
+
+Outros limites:
+
+- O fluxo de registro depende dos IDs atuais do site (`#journal-nav`, `#play_date_hours`…). Se o
+  Backloggd mudar a interface, o erro aponta o seletor que falhou e a sessão fica pendente.
+- A conta "Games Played" do perfil pode diferir um pouco da lista "played" (165 × 168 no teste);
+  o projeto usa a lista.
 - **Não implementado**: criar listas **no** Backloggd, mudar status (playing/backlog/wishlist) e dar
   nota. As listas daqui são locais; exporte em markdown e cole numa lista criada à mão no site.
 

@@ -15,8 +15,8 @@ from .parse import Card, GameInfo
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS games (
   slug TEXT PRIMARY KEY, game_id INTEGER, name TEXT NOT NULL, image TEXT, year TEXT,
-  genres TEXT, platforms TEXT, developers TEXT, avg_rating REAL, rating_count INTEGER,
-  enriched_at REAL
+  genres TEXT, platforms TEXT, developers TEXT, publishers TEXT, avg_rating REAL,
+  rating_count INTEGER, enriched_at REAL
 );
 CREATE TABLE IF NOT EXISTS library (
   slug TEXT NOT NULL, list_type TEXT NOT NULL, user_rating REAL, position INTEGER,
@@ -46,6 +46,15 @@ class Store:
             cols = {r["name"] for r in c.execute("PRAGMA table_info(plays)")}
             if "privacy" not in cols:  # bancos criados antes desta coluna
                 c.execute("ALTER TABLE plays ADD COLUMN privacy TEXT")
+            gcols = {r["name"] for r in c.execute("PRAGMA table_info(games)")}
+            if "publishers" not in gcols:
+                # Antes, "developers" guardava estúdio + publicadora. Separa sem buscar de novo:
+                # o 1º nome é o estúdio (ver parse.parse_game_page).
+                c.execute("ALTER TABLE games ADD COLUMN publishers TEXT")
+                for row in c.execute("SELECT slug, developers FROM games WHERE developers IS NOT NULL").fetchall():
+                    names = json.loads(row["developers"] or "[]")
+                    c.execute("UPDATE games SET developers=?, publishers=? WHERE slug=?",
+                              (json.dumps(names[:1]), json.dumps(names[1:]), row["slug"]))
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
@@ -89,15 +98,16 @@ class Store:
         with self._conn() as c:
             c.execute(
                 "INSERT INTO games (slug, game_id, name, image, year, genres, platforms, developers, "
-                "avg_rating, rating_count, enriched_at) VALUES (?,?,?,?,?,?,?,?,?,?,?) "
+                "publishers, avg_rating, rating_count, enriched_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) "
                 "ON CONFLICT(slug) DO UPDATE SET game_id=COALESCE(excluded.game_id, games.game_id), "
                 "name=excluded.name, image=COALESCE(NULLIF(excluded.image,''), games.image), "
                 "year=excluded.year, genres=excluded.genres, platforms=excluded.platforms, "
-                "developers=excluded.developers, avg_rating=excluded.avg_rating, "
+                "developers=excluded.developers, publishers=excluded.publishers, "
+                "avg_rating=excluded.avg_rating, "
                 "rating_count=excluded.rating_count, enriched_at=excluded.enriched_at",
                 (info.slug, info.game_id, info.name, info.image, info.year,
                  json.dumps(info.genres), json.dumps(info.platforms), json.dumps(info.developers),
-                 info.avg_rating, info.rating_count, time.time()),
+                 json.dumps(info.publishers), info.avg_rating, info.rating_count, time.time()),
             )
         if info.genre_slugs:
             mapping = self.get_meta("genre_slugs", {})
@@ -252,6 +262,6 @@ class Store:
 
 def _game_row(row: sqlite3.Row) -> dict:
     d = dict(row)
-    for key in ("genres", "platforms", "developers"):
+    for key in ("genres", "platforms", "developers", "publishers"):
         d[key] = json.loads(d[key]) if d.get(key) else []
     return d

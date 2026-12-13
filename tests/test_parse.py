@@ -13,7 +13,7 @@ def test_game_page_real_fixture():
     assert info.genre_slugs["RPG"] == "role-playing-rpg"
     assert info.genre_slugs["Brawler"] == "hack-and-slash-beat-em-up"
     assert "Nintendo Switch" in info.platforms
-    assert info.developers[0] == "Supergiant Games"
+    assert info.developers == ["Supergiant Games"] and info.publishers == ["Netflix"]
     assert 3.5 < info.avg_rating <= 5
     assert info.rating_count > 1000
     assert info.description

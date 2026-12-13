@@ -311,6 +311,8 @@ loaders.descobrir = async () => {
       <span class="score">${p.score.toFixed(2)}</span>
       <span class="muted" style="grid-column:1/-1;font-size:.85rem">${esc(p.reasons.join(" · ") || "sem sinais fortes")}</span></div>`).join("")
     : `<div class="empty">Nada para ranquear ainda.</div>`)
+    + (r.already_played?.length ? `<h3>No backlog, mas já jogados</h3><p class="muted" style="margin-top:0">${r.already_played
+        .map(p => `${esc(p.name)}${p.your_rating != null ? ` (★ ${p.your_rating})` : ""}`).join(" · ")}</p>` : "")
     + (r.without_details ? `<p class="muted">${r.without_details === 1 ? "1 jogo sem detalhes ficou" : r.without_details + " jogos sem detalhes ficaram"} de fora — sincronize para buscar mais.</p>` : "");
 };
 $("#picks-wish").onchange = loaders.descobrir;

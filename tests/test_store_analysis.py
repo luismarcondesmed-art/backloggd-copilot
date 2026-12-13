@@ -70,6 +70,59 @@ def test_backlog_picks_order(store):
     assert any("Platform" in reason for reason in r["picks"][0]["reasons"])
 
 
+def test_backlog_picks_separates_already_played(store):
+    seed(store)
+    store.upsert_cards("backlog", [Card(name="Celeste", slug="celeste")], start_position=10)
+    r = recommend.backlog_picks(store)
+    assert "celeste" not in [p["slug"] for p in r["picks"]]
+    assert [p["slug"] for p in r["already_played"]] == ["celeste"]
+    assert r["already_played"][0]["your_rating"] == 4.5
+
+
+def test_studio_needs_two_rated_games(store):
+    from backloggd_copilot.parse import GameInfo
+
+    seed(store)
+    # Team Cherry tem 1 jogo avaliado (Hollow Knight, nota 5): não basta para virar "estúdio que você curte".
+    store.upsert_cards("backlog", [Card(name="Silksong", slug="silksong")])
+    store.save_game_info(GameInfo(slug="silksong", name="Silksong", genres=["Platform"],
+                                  developers=["Team Cherry"]))
+    pick = next(p for p in recommend.backlog_picks(store)["picks"] if p["slug"] == "silksong")
+    assert not any("estúdio" in r for r in pick["reasons"])
+    store.upsert_cards("played", [Card(name="HK Voidheart", slug="hk2", rating=5.0)], start_position=50)
+    store.save_game_info(GameInfo(slug="hk2", name="HK Voidheart", genres=["Platform"],
+                                  developers=["Team Cherry"]))
+    pick = next(p for p in recommend.backlog_picks(store)["picks"] if p["slug"] == "silksong")
+    assert any("Team Cherry" in r for r in pick["reasons"])
+
+
+def test_migration_splits_old_developers_column(tmp_path):
+    """Bancos antigos guardavam estúdio + publicadora juntos em `developers`."""
+    import json
+    import sqlite3
+
+    from backloggd_copilot.store import Store
+
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(
+        "CREATE TABLE games (slug TEXT PRIMARY KEY, game_id INTEGER, name TEXT NOT NULL, image TEXT,"
+        " year TEXT, genres TEXT, platforms TEXT, developers TEXT, avg_rating REAL,"
+        " rating_count INTEGER, enriched_at REAL);")
+    conn.execute("INSERT INTO games (slug, name, developers) VALUES (?,?,?)",
+                 ("hfw", "Horizon Forbidden West", json.dumps(["Guerrilla Games", "Sony Interactive Entertainment"])))
+    conn.execute("INSERT INTO games (slug, name, developers) VALUES (?,?,?)",
+                 ("obra", "Return of the Obra Dinn", json.dumps(["Lucas Pope"])))
+    conn.commit()
+    conn.close()
+    s = Store(db)
+    assert s.get_game("hfw")["developers"] == ["Guerrilla Games"]
+    assert s.get_game("hfw")["publishers"] == ["Sony Interactive Entertainment"]
+    assert s.get_game("obra")["publishers"] == []
+    Store(db)  # rodar de novo não pode cortar outra vez
+    assert s.get_game("hfw")["developers"] == ["Guerrilla Games"]
+
+
 def test_genre_slug():
     assert recommend.genre_slug("Role-playing (RPG)") == "role-playing-rpg"
     assert recommend.genre_slug("Hack and slash/Beat 'em up") == "hack-and-slash-beat-em-up"

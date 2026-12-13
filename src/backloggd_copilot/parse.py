@@ -30,7 +30,8 @@ class GameInfo:
     year: str | None = None
     genres: list[str] = field(default_factory=list)
     platforms: list[str] = field(default_factory=list)
-    developers: list[str] = field(default_factory=list)
+    developers: list[str] = field(default_factory=list)  # estúdio (1º nome do subtítulo)
+    publishers: list[str] = field(default_factory=list)
     avg_rating: float | None = None
     rating_count: int | None = None
     description: str = ""
@@ -136,7 +137,10 @@ def parse_game_page(html: str, slug: str) -> GameInfo:
         if m and a.get_text(strip=True):
             genre_slugs.setdefault(a.get_text(strip=True), m.group(1))
     platforms = uniq('a[href*="release_platform:"]')
-    developers = uniq('.game-subtitle a[href*="/company/"]')
+    # A página mostra "by <estúdio>, <publicadora>" sem rotular os papéis. Em 249 jogos reais o
+    # 1º nome foi sempre o estúdio e o resto, a publicadora (nunca mais de dois nomes).
+    companies = uniq('.game-subtitle a[href*="/company/"]')
+    developers, publishers = companies[:1], companies[1:]
 
     # Edições e jogos mesclados não aceitam log: o link aponta para o jogo base.
     log_btn = soup.select_one(".side-section .d-none.d-md-flex .log-editor-btn")
@@ -146,7 +150,7 @@ def parse_game_page(html: str, slug: str) -> GameInfo:
 
     return GameInfo(
         slug=slug, name=name, game_id=game_id, year=year, genres=genres, platforms=platforms,
-        developers=developers, avg_rating=avg, rating_count=count, description=description,
+        developers=developers, publishers=publishers, avg_rating=avg, rating_count=count, description=description,
         image=image, loggable=loggable, base_game_slug=None if loggable else base_slug,
         genre_slugs=genre_slugs,
     )

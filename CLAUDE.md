@@ -50,9 +50,12 @@ Verificação ao vivo **concluída** em 09/12/2026 (usuário HeavenNZX, Edge):
 Repositório: https://github.com/luismarcondesmed-art/backloggd-copilot (**privado**, por escolha do
 dono). Não torne público sem pedir.
 
-Melhorias conhecidas (não feitas):
-- `backlog_picks` trata como novos os jogos que estão no backlog **e** em "played".
-- `developers` pega também a publicadora (ex.: Sony), o que infla o peso de estúdio.
+Recomendações (13/12/2026):
+- `developers` = 1º nome do subtítulo ("by <estúdio>, <publicadora>"); o resto vai para
+  `publishers`. Conferido em 249 jogos reais (nunca mais de dois nomes). Bancos antigos são
+  migrados no `Store()` sem buscar de novo.
+- Estúdio só pesa com ≥ 2 jogos avaliados (`MIN_STUDIO_GAMES`).
+- `backlog_picks` separa em `already_played` os jogos do backlog que também estão em "played".
 
 ## Verificação ao vivo (obrigatória, na máquina do dono)
 - `uv sync` (não precisa de `playwright install`: usa o navegador padrão instalado)

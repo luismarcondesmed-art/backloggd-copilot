@@ -18,6 +18,7 @@ from .store import Store
 
 COMMUNITY_WEIGHT = 0.4  # peso da nota média da comunidade (0-5) em torno de 3.0
 MIN_EVIDENCE = 3  # nº mínimo de jogos avaliados para um gênero guiar o "descobrir"
+MIN_STUDIO_GAMES = 2  # um estúdio só conta como "que você curte" com ≥ 2 jogos avaliados
 
 
 def genre_slug(name: str, mapping: dict[str, str] | None = None) -> str | None:
@@ -91,11 +92,14 @@ def _score(game: dict, genre_w: dict[str, float], dev_w: dict[str, float]) -> tu
 
 
 def backlog_picks(store: Store, limit: int = 10, include_wishlist: bool = False) -> dict:
+    """Backlog (e wishlist) por afinidade. Jogos que também estão em "played" (rejogar, terminar
+    outra versão…) saem do ranking principal e vêm à parte em `already_played`."""
     profile = taste_profile(store)
     genre_w = {g["name"]: g["weight"] for g in profile["genres"]}
-    dev_w = {d["name"]: d["weight"] for d in profile["developers"]}
+    dev_w = {d["name"]: d["weight"] for d in profile["developers"] if d["count"] >= MIN_STUDIO_GAMES}
+    played = {g["slug"]: g["user_rating"] for g in store.library(list_type="played", limit=100_000)}
     lists = ["backlog"] + (["wishlist"] if include_wishlist else [])
-    picks, missing = [], 0
+    picks, replays, missing = [], [], 0
     seen: set[str] = set()
     for list_type in lists:
         for game in store.library(list_type=list_type, limit=100_000):
@@ -106,11 +110,18 @@ def backlog_picks(store: Store, limit: int = 10, include_wishlist: bool = False)
                 missing += 1
                 continue
             score, reasons = _score(game, genre_w, dev_w)
-            picks.append({"slug": game["slug"], "name": game["name"], "list": list_type,
-                          "year": game.get("year"), "genres": game["genres"],
-                          "score": score, "reasons": reasons})
+            entry = {"slug": game["slug"], "name": game["name"], "list": list_type,
+                     "year": game.get("year"), "genres": game["genres"],
+                     "score": score, "reasons": reasons}
+            if game["slug"] in played:
+                entry["your_rating"] = played[game["slug"]]
+                replays.append(entry)
+            else:
+                picks.append(entry)
     picks.sort(key=lambda p: -p["score"])
-    return {"picks": picks[:limit], "without_details": missing, "profile_ready": bool(genre_w)}
+    replays.sort(key=lambda p: -p["score"])
+    return {"picks": picks[:limit], "already_played": replays, "without_details": missing,
+            "profile_ready": bool(genre_w)}
 
 
 def popular_path(genre: str | None = None, obscurity: int | None = None, page: int = 1) -> str:

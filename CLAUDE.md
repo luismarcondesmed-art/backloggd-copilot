@@ -47,8 +47,8 @@ Verificação ao vivo **concluída** em 09/12/2026 (usuário HeavenNZX, Edge):
   (`meta.genre_slugs`).
 - Bug corrigido: `FileLock` precisa de `thread_local=False` (adquirido em `to_thread`).
 
-Repositório: https://github.com/luismarcondesmed-art/backloggd-copilot (**privado**, por escolha do
-dono). Não torne público sem pedir.
+Repositório: https://github.com/luismarcondesmed-art/backloggd-copilot (**público** desde 13/12/2026, a pedido do
+dono). Não commitar dados pessoais (perfil, cookies, banco).
 
 Recomendações (13/12/2026):
 - `developers` = 1º nome do subtítulo ("by <estúdio>, <publicadora>"); o resto vai para

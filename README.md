@@ -50,9 +50,14 @@ média) dos jogos. As recomendações ficam melhores quanto mais jogos com nota 
 **Como plugin do Claude Code** (traz o servidor MCP e a skill `backloggd`):
 
 ```
-/plugin marketplace add C:\caminho\para\backloggd-copilot
+/plugin marketplace add luismarcondesmed-art/backloggd-copilot
 /plugin install backloggd-copilot@backloggd-copilot
 ```
+
+Ou pelo terminal: `claude plugin marketplace add luismarcondesmed-art/backloggd-copilot` e
+`claude plugin install backloggd-copilot@backloggd-copilot`. Requer `uv` no PATH; na primeira
+vez o servidor instala as dependências e pode demorar um pouco. Para desenvolver, use o caminho
+de um clone local no lugar de `luismarcondesmed-art/backloggd-copilot`.
 
 **Só o servidor MCP** (Claude Code):
 

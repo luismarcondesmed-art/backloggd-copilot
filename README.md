@@ -166,8 +166,9 @@ Outros limites:
   o projeto usa a lista.
 - **Ações na conta (status, nota, curtida, listas do Backloggd)**: as rotas foram lidas do
   JavaScript do site em 14/12/2026 e a **leitura** do estado foi conferida ao vivo (Hades:
-  Completed, ★4,5; Bloodborne: Backlog). A escrita foi testada contra um site simulado; confira na
-  primeira vez que usar. Listas criadas pelo projeto ficam sem descrição (edite no site se quiser).
+  Completed, ★4,5; Bloodborne: Backlog). Escrita ao vivo: curtir e descurtir Hades (POST e DELETE
+  com o token CSRF) funcionou e foi conferido relendo a página. Status, nota e listas usam o mesmo
+  mecanismo, mas só foram testados contra um site simulado; confira na primeira vez que usar. Listas criadas pelo projeto ficam sem descrição (edite no site se quiser).
   O Backloggd exige e-mail confirmado para criar listas.
 - **Login automático**: testado contra uma página simulada com o mesmo formulário do site
   (`#user_login`, `#user_password`, `#user_remember_me`). A página real de login não tem captcha

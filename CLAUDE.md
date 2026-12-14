@@ -68,8 +68,9 @@ Recomendações (13/12/2026):
 - Ações na conta (`actions.py`, 14/12/2026): status/nota/curtida/listas chamam as rotas do JS do
   site (`/log/`, `/log/status/`, `/rate/<id>`, `/delete-rating/<log>`, `/like/game/<id>`,
   `/render/user_lists`, `/api/list/quick/<id>`, `/api/new-list/`) via `fetch` na página, com o
-  CSRF do `meta`. Leitura conferida ao vivo; **escrita ainda não testada no site real** (só no site
-  simulado de `tests/test_account_actions.py`). Não testar escrita na conta sem o dono pedir.
+  CSRF do `meta`. Leitura conferida ao vivo; escrita conferida ao vivo só com curtir/descurtir
+  Hades (14/12/2026, POST + DELETE, CSRF aceito). Status, nota e listas só no site simulado de
+  `tests/test_account_actions.py`. Não testar escrita na conta sem o dono pedir.
 
 ## Regras
 - Português brasileiro na UI e na documentação.

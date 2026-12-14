@@ -2,7 +2,7 @@
 
 Trabalhe de forma autônoma até o resultado estar pronto, funcionando e publicado no GitHub.
 Não peça permissão para passos rotineiros (instalar dependências, rodar testes, commitar).
-Pare e pergunte somente para: login no Backloggd (o dono entra uma vez no navegador) e criar o
+Pare e pergunte somente para: conectar a conta do Backloggd (o dono digita a senha na janela local) e criar o
 repositório remoto, se `gh` não estiver autenticado.
 
 ## Objetivo
@@ -17,7 +17,10 @@ Só Backloggd por enquanto (Letterboxd fica para depois).
 - **Sempre o navegador padrão do sistema** (pedido do dono), nunca o Chromium embutido do Playwright:
   `default_browser.py` detecta o padrão (aqui: Edge) e o `browser.py` lança esse executável. Sem
   fallback silencioso; `BACKLOGGD_COPILOT_CHROME`/`_CHANNEL` só se o dono pedir outro.
-- **Navegador real (Playwright) com perfil persistente**: o usuário faz login uma vez (`backloggd-copilot login`, janela visível). Nenhuma senha é guardada. Não implementar evasão de anti-bot (nada de spoof de TLS/fingerprint); se houver desafio, esperar/pedir execução com `BACKLOGGD_COPILOT_HEADED=1`.
+- **Navegador real (Playwright) com perfil persistente**: o login é automático com usuário em settings.json e **senha no cofre do sistema** (`keyring`,
+  `credentials.py`), digitada pelo dono numa janela tkinter (`connect_account`/`account`). Nunca
+  pedir nem receber a senha pelo chat. Senha recusada grava `login_error` e bloqueia novas
+  tentativas até reconectar. `backloggd-copilot login` (janela manual) continua como alternativa. Não implementar evasão de anti-bot (nada de spoof de TLS/fingerprint); se houver desafio, esperar/pedir execução com `BACKLOGGD_COPILOT_HEADED=1`.
 - Lock de arquivo (`filelock`) serializa o uso do perfil entre MCP e web. Abrir o navegador só durante a operação.
 - Leitura de listas/jogos por HTML (`parse.py`), cache em SQLite (`store.py`). Escrita (log) dirigindo a UI (`logger.py`).
 - Licença **GPL-3.0** (o fluxo de log foi baseado no apploggd, GPL-3.0; parsers baseados no snekloggd, MIT). Manter créditos no README.
@@ -62,7 +65,11 @@ Recomendações (13/12/2026):
 - `uv run backloggd-copilot login` → `sync` → conferir contagens contra o perfil.
 - Salvar HTML real de uma lista, de uma página de jogo e de populares em `tests/fixtures/` e ajustar `parse.py` se os seletores divergirem.
 - Logar uma sessão de teste curta e conferir no Backloggd; ajustar seletores do `logger.py` se necessário.
-- Itens que o site pode não permitir por automação simples (marcar como limitação no README se for o caso): criar listas **no** Backloggd, mudar status (playing/backlog/wishlist) e dar nota. Listas locais já cobrem "criar listas".
+- Ações na conta (`actions.py`, 14/12/2026): status/nota/curtida/listas chamam as rotas do JS do
+  site (`/log/`, `/log/status/`, `/rate/<id>`, `/delete-rating/<log>`, `/like/game/<id>`,
+  `/render/user_lists`, `/api/list/quick/<id>`, `/api/new-list/`) via `fetch` na página, com o
+  CSRF do `meta`. Leitura conferida ao vivo; **escrita ainda não testada no site real** (só no site
+  simulado de `tests/test_account_actions.py`). Não testar escrita na conta sem o dono pedir.
 
 ## Regras
 - Português brasileiro na UI e na documentação.

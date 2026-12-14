@@ -1,7 +1,8 @@
 """Servidor MCP (stdio) do Backloggd Copilot.
 
-Ferramentas que abrem o navegador (sync, busca online, log, descobrir) levam alguns segundos e
-dependem de você ter feito `backloggd-copilot login` uma vez. As demais usam só o cache local.
+Ferramentas que abrem o navegador (sync, busca, log, status, nota, listas do Backloggd) levam
+alguns segundos. Com a conta conectada (`connect_account`), o login é feito sozinho quando a sessão
+expira. As demais usam só o cache local.
 """
 
 from __future__ import annotations
@@ -21,8 +22,15 @@ Copiloto do Backloggd do usuário. Responda em português do Brasil.
   Confirme jogo, data e duração com o usuário antes se algo estiver ambíguo.
 - Recomendações: `recommend_from_backlog` (o que jogar do backlog), `discover_games` (jogos novos),
   `ideas_context` (contexto para sugerir algo agora). Sempre explique o porquê com os dados.
-- Listas criadas aqui são locais (`create_list`, `add_to_list`, `export_list`); o Backloggd não
-  recebe essas listas automaticamente.
+- Conta: `account_status` diz se o login automático está configurado. Se uma ferramenta disser que
+  não há sessão, chame `connect_account`: abre uma janela no PC do usuário para ele digitar usuário e
+  senha (vão para o cofre do sistema). NUNCA peça a senha no chat.
+- Ações na conta (pode fazer direto quando o pedido for claro): `set_game_status` (played, playing,
+  backlog, wishlist; played aceita completed/abandoned/retired/shelved), `rate_game` (0,5 a 5),
+  `like_game`, `game_state` (como o jogo está na conta). Listas no Backloggd: `backloggd_lists`,
+  `create_backloggd_list`, `update_backloggd_lists`, `publish_list` (envia uma lista local).
+- Remover coisas da conta (tirar status, nota ou jogo de lista) só se o usuário pediu isso.
+- Listas locais (`create_list`, `add_to_list`, `export_list`) ficam só no PC até `publish_list`.
 """
 
 mcp = MCPServer("backloggd", instructions=INSTRUCTIONS)
@@ -31,6 +39,7 @@ _copilot: Copilot | None = None
 READ = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 READ_WEB = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 WRITE_LOCAL = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
+WRITE_ACCOUNT = ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=True, openWorldHint=True)
 
 
 def copilot() -> Copilot:
@@ -152,7 +161,7 @@ def ideas_context(mood: str | None = None, minutes_available: int | None = None)
 
 @mcp.tool(annotations=WRITE_LOCAL)
 def create_list(name: str, description: str = "") -> dict:
-    """Cria uma lista local de jogos (não é publicada no Backloggd)."""
+    """Cria uma lista local de jogos (só no PC; para enviar ao Backloggd use publish_list)."""
     return copilot().create_list(name, description)
 
 
@@ -173,6 +182,84 @@ def get_lists() -> list[dict]:
 def export_list(name: str, format: str = "markdown") -> str:
     """Exporta uma lista local como markdown, csv ou json."""
     return copilot().export_list(name, format)
+
+
+# ---- conta e ações no Backloggd ------------------------------------------------
+@mcp.tool(annotations=READ)
+def account_status() -> dict:
+    """Se o login automático está configurado (usuário salvo, senha no cofre) e o último erro."""
+    return copilot().account_status()
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=True))
+async def connect_account() -> dict:
+    """Abre uma janela no computador do usuário para ele digitar usuário e senha do Backloggd.
+
+    A senha vai direto para o cofre do sistema (não passa pelo chat) e passa a ser usada para entrar
+    sozinho quando a sessão expirar. Avise o usuário que a janela vai abrir e espere ele preencher.
+    """
+    return await copilot().connect_account()
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, openWorldHint=False))
+def forget_account() -> dict:
+    """Apaga usuário e senha salvos (a sessão do navegador continua até expirar)."""
+    return copilot().forget_account()
+
+
+@mcp.tool(annotations=READ_WEB)
+async def game_state(game: str) -> dict:
+    """Como o jogo está na conta: played (e tipo), playing, backlog, wishlist, nota e curtida."""
+    return await copilot().game_state(game)
+
+
+@mcp.tool(annotations=WRITE_ACCOUNT)
+async def set_game_status(game: str, status: str, on: bool = True, played_type: str | None = None) -> dict:
+    """Marca ou desmarca um status do jogo na conta do Backloggd.
+
+    status: played | playing | backlog | wishlist. on=false desmarca.
+    played_type (só com played): played | completed | retired | shelved | abandoned.
+    Não faz nada se o jogo já estiver no estado pedido.
+    """
+    return await copilot().set_status(game, status, on, played_type)
+
+
+@mcp.tool(annotations=WRITE_ACCOUNT)
+async def rate_game(game: str, stars: float | None) -> dict:
+    """Dá nota ao jogo (0,5 a 5 estrelas, passos de 0,5). stars=0 ou vazio remove a nota.
+    No Backloggd, dar nota também marca o jogo como played."""
+    return await copilot().rate(game, stars)
+
+
+@mcp.tool(annotations=WRITE_ACCOUNT)
+async def like_game(game: str, on: bool = True) -> dict:
+    """Curte (on=true) ou descurte o jogo."""
+    return await copilot().like(game, on)
+
+
+@mcp.tool(annotations=READ_WEB)
+async def backloggd_lists(game: str | None = None) -> list[dict]:
+    """Listas da conta no Backloggd. Com `game`, diz em quais o jogo já está (has_game)."""
+    return await copilot().backloggd_lists(game)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=True))
+async def create_backloggd_list(title: str, games: list[str] | None = None, ranked: bool = False) -> dict:
+    """Cria uma lista na conta do Backloggd (pública, como as do site) e adiciona os jogos na ordem."""
+    return await copilot().create_backloggd_list(title, games, ranked)
+
+
+@mcp.tool(annotations=WRITE_ACCOUNT)
+async def update_backloggd_lists(game: str, add: list[str] | None = None,
+                                 remove: list[str] | None = None) -> dict:
+    """Põe o jogo nas listas `add` e tira das listas `remove` (nomes das listas do Backloggd)."""
+    return await copilot().update_backloggd_lists(game, add, remove)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=True))
+async def publish_list(name: str, ranked: bool = False) -> dict:
+    """Cria no Backloggd uma lista igual à lista local `name` (mesmos jogos, mesma ordem)."""
+    return await copilot().publish_list(name, ranked)
 
 
 def main() -> None:

@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from ..actions import ActionError
 from ..browser import BlockedError, NotLoggedInError
 from ..logger import LogError
 from ..service import Copilot
@@ -37,6 +38,24 @@ class ListItemsIn(BaseModel):
     notes: list[str] | None = None
 
 
+class StatusIn(BaseModel):
+    status: str
+    on: bool = True
+    played_type: str | None = None
+
+
+class RatingIn(BaseModel):
+    stars: float | None = None
+
+
+class ToggleIn(BaseModel):
+    on: bool = True
+
+
+class PublishIn(BaseModel):
+    ranked: bool = False
+
+
 class SyncIn(BaseModel):
     details: int = 40
     lists: list[str] | None = None
@@ -58,7 +77,7 @@ def create_app(copilot: Copilot | None = None) -> FastAPI:
             raise HTTPException(401, str(e)) from e
         except BlockedError as e:
             raise HTTPException(503, str(e)) from e
-        except LogError as e:
+        except (LogError, ActionError, ValueError) as e:
             raise HTTPException(400, str(e)) from e
 
     @app.get("/api/status")
@@ -122,6 +141,42 @@ def create_app(copilot: Copilot | None = None) -> FastAPI:
     async def discover(genres: str | None = None, obscurity: int | None = None, limit: int = 12):
         names = [g.strip() for g in genres.split(",") if g.strip()] if genres else None
         return await guarded(cp().discover(genres=names, obscurity=obscurity, limit=limit))
+
+    # ---- conta e ações no Backloggd ----------------------------------------
+    @app.get("/api/account")
+    def account():
+        return cp().account_status()
+
+    @app.post("/api/account/connect")
+    async def account_connect():
+        return await guarded(cp().connect_account())
+
+    @app.delete("/api/account")
+    def account_forget():
+        return cp().forget_account()
+
+    @app.get("/api/game/{slug}/state")
+    async def game_state(slug: str):
+        return await guarded(cp().game_state(slug))
+
+    @app.post("/api/game/{slug}/status")
+    async def game_status(slug: str, body: StatusIn):
+        return await guarded(cp().set_status(slug, body.status, body.on, body.played_type))
+
+    @app.post("/api/game/{slug}/rating")
+    async def game_rating(slug: str, body: RatingIn):
+        return await guarded(cp().rate(slug, body.stars))
+
+    @app.post("/api/game/{slug}/like")
+    async def game_like(slug: str, body: ToggleIn):
+        return await guarded(cp().like(slug, body.on))
+
+    @app.post("/api/lists/{name}/publish")
+    async def publish(name: str, body: PublishIn | None = None):
+        try:
+            return await guarded(cp().publish_list(name, ranked=(body or PublishIn()).ranked))
+        except KeyError as e:
+            raise HTTPException(404, str(e)) from e
 
     @app.get("/api/lists")
     def lists():

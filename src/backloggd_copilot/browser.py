@@ -1,7 +1,8 @@
 """Sessão do seu navegador padrão (via Playwright) com perfil persistente próprio.
 
-Você faz login uma vez (`backloggd-copilot login`) e a sessão fica no perfil local. Nenhuma senha
-é guardada por este projeto. Um lock de arquivo serializa o uso do perfil entre processos
+A sessão fica no perfil local. Se a conta estiver conectada (usuário no settings.json e senha no
+cofre do sistema, ver `credentials.py`), `require_login` entra sozinho quando a sessão expira; sem
+isso, `backloggd-copilot login` abre a janela para entrar à mão. Um lock de arquivo serializa o uso do perfil entre processos
 (servidor MCP e interface web), já que o Chrome não aceita dois processos no mesmo perfil.
 """
 
@@ -14,7 +15,7 @@ from typing import Any
 
 from filelock import FileLock
 
-from . import config, default_browser
+from . import config, credentials, default_browser
 from .parse import looks_blocked
 
 
@@ -24,6 +25,14 @@ class BlockedError(RuntimeError):
 
 class NotLoggedInError(RuntimeError):
     """Não há sessão logada no perfil do navegador."""
+
+
+class LoginFailedError(NotLoggedInError):
+    """O Backloggd recusou o usuário/senha salvos."""
+
+
+NOT_CONNECTED = ("Sem sessão logada no Backloggd e sem conta conectada. Peça ao assistente para "
+                 "conectar sua conta (ferramenta connect_account) ou rode `backloggd-copilot account`.")
 
 
 def _flag(name: str) -> bool:
@@ -151,7 +160,9 @@ class BrowserSession:
 
     async def whoami(self) -> str | None:
         await self.get_html("/")
-        href = await self.page.get_attribute("#welcome-banner a", "href")
+        # count() não espera: get_attribute esperaria 30 s pelo banner que não existe deslogado.
+        banner = self.page.locator("#welcome-banner a")
+        href = await banner.first.get_attribute("href") if await banner.count() else None
         if not href:
             return None
         m = re.search(r"/u/([^/]+)", href)
@@ -167,9 +178,51 @@ class BrowserSession:
         config.save_settings(username=user)
         return user
 
-    async def require_login(self) -> str:
+    async def auto_login(self, creds: "credentials.Credentials") -> str:
+        """Preenche o formulário de login do Backloggd com as credenciais salvas."""
+        await self.get_html("/login/")
+        if await self.page.locator("#welcome-banner").count() == 0:
+            await self.page.fill("#user_login", creds.login)
+            await self.page.fill("#user_password", creds.password)
+            if not await self.page.is_checked("#user_remember_me"):
+                await self.page.check("#user_remember_me", force=True)
+            async with self.page.expect_navigation(wait_until="domcontentloaded", timeout=60000):
+                await self.page.click("#log-in-btn")
+            html = await self.page.content()
+            waited = 0
+            while looks_blocked(html) and waited < 45:
+                await asyncio.sleep(2)
+                waited += 2
+                html = await self.page.content()
+            if "/login" in self.page.url or "sign_in" in self.page.url:
+                reason = await self._flash_text() or "usuário ou senha recusados"
+                # Não tenta de novo sozinho: senha errada repetida pode bloquear a conta.
+                config.save_settings(login_error=reason)
+                raise LoginFailedError(f"O Backloggd recusou o login: {reason}. Reconecte a conta.")
         user = await self.whoami()
         if not user:
-            raise NotLoggedInError("Sem sessão logada. Rode `backloggd-copilot login` uma vez.")
+            raise NotLoggedInError("Login enviado, mas a sessão não foi confirmada.")
         config.save_settings(username=user)
         return user
+
+    async def _flash_text(self) -> str | None:
+        for sel in (".alert", ".flash", "#flash", ".toast-message", ".error-text", ".notice"):
+            loc = self.page.locator(sel)
+            if await loc.count():
+                text = (await loc.first.inner_text()).strip()
+                if text:
+                    return text
+        return None
+
+    async def require_login(self) -> str:
+        user = await self.whoami()
+        if user:
+            config.save_settings(username=user)
+            return user
+        creds = credentials.load()
+        if creds and not config.load_settings().get("login_error"):
+            return await self.auto_login(creds)
+        if creds:
+            raise LoginFailedError("O último login automático foi recusado "
+                                   f"({config.load_settings()['login_error']}). Reconecte a conta.")
+        raise NotLoggedInError(NOT_CONNECTED)

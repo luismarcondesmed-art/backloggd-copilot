@@ -57,3 +57,11 @@ def save_settings(**values) -> dict:
 
 def username() -> str | None:
     return os.environ.get("BACKLOGGD_USERNAME") or load_settings().get("username")
+
+
+def clear_settings(*keys: str) -> dict:
+    current = load_settings()
+    for key in keys:
+        current.pop(key, None)
+    settings_path().write_text(json.dumps(current, indent=2, ensure_ascii=False), encoding="utf-8")
+    return current

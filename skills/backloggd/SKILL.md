@@ -1,6 +1,6 @@
 ---
 name: backloggd
-description: Use quando o usuário falar do Backloggd ou da biblioteca de jogos dele — registrar quanto jogou ("joguei 2h de Hades ontem"), pedir recomendação do que jogar, análise do backlog/gosto, ou montar listas de jogos. Usa as ferramentas do servidor MCP "backloggd".
+description: Use quando o usuário falar do Backloggd ou da biblioteca de jogos dele — registrar quanto jogou ("joguei 2h de Hades ontem"), marcar jogo como jogando/zerado/backlog/wishlist, dar nota, curtir, pedir recomendação do que jogar, análise do backlog/gosto, ou montar listas de jogos (locais ou no Backloggd). Usa as ferramentas do servidor MCP "backloggd".
 ---
 
 # Backloggd Copilot
@@ -11,8 +11,9 @@ Fale em português do Brasil, num tom de amigo que entende de jogos: direto, sem
 ## Antes de tudo
 - Rode `status`. Se `counts` estiver vazio ou `last_sync` for antigo (mais de alguns dias), rode
   `sync_library` e avise que o navegador vai abrir em segundo plano e pode levar alguns minutos.
-- Se der erro de login (`NotLoggedInError`), peça para o usuário rodar `uv run backloggd-copilot login`
-  na pasta do projeto. Nunca peça a senha.
+- Se der erro de login (`NotLoggedInError`/`LoginFailedError`), chame `connect_account`: avise
+  que uma janela vai abrir no PC dele para digitar usuário e senha. **Nunca peça a senha no chat**;
+  se ele digitar a senha na conversa, não use e diga para trocá-la e usar a janela.
 - Se `details.enriched` for bem menor que `details.total`, as recomendações ficam fracas: rode
   `sync_library` com `details` maior (ex.: 100) ou explique a limitação.
 
@@ -22,6 +23,17 @@ Fale em português do Brasil, num tom de amigo que entende de jogos: direto, sem
 3. Chame `log_play`. Ele **soma** os minutos ao total já registrado naquele dia.
 4. Se voltar `ok: false`, a sessão ficou pendente: diga o motivo e ofereça `retry_pending`.
 5. Só marque `started`/`finished` se o usuário disser que começou/zerou.
+
+## Mexer na conta
+O usuário quer que você faça as coisas por ele. Quando o pedido é claro, aja direto e conte o que
+mudou (o retorno traz o estado novo):
+- "comecei Bloodborne" → `set_game_status(game, "playing")`. "zerei X" → `set_game_status(X, "played",
+  played_type="completed")` e, se fizer sentido, `set_game_status(X, "playing", on=false)`.
+  "larguei X" → played_type `abandoned`; "parei por enquanto" → `shelved`.
+- "dá 4 estrelas pra X" → `rate_game(X, 4)` (0,5 a 5; dar nota marca como played).
+- "curte X" → `like_game`. "quero jogar X" → `set_game_status(X, "wishlist")`.
+- Na dúvida sobre qual jogo, `search_game` e confirme. Para ver como está, `game_state`.
+- Tirar algo (desmarcar status, remover nota, tirar de lista) só quando o usuário pediu isso.
 
 ## Recomendar
 - "O que eu jogo agora?": `ideas_context` (com humor e tempo disponível, se o usuário disse) e
@@ -41,6 +53,8 @@ Fale em português do Brasil, num tom de amigo que entende de jogos: direto, sem
   tem 12 no backlog") em vez de repetir a tabela.
 
 ## Listas
-- Listas são locais: `create_list`, `add_to_list` (aceita nomes), `get_lists`, `export_list`
-  (markdown/csv/json). Avise que elas não aparecem no Backloggd automaticamente; o markdown
-  exportado pode ser colado numa lista criada à mão no site.
+- No Backloggd: `create_backloggd_list(título, jogos)` cria e preenche (as listas do site são
+  públicas; confirme o título antes). `update_backloggd_lists(jogo, add, remove)` mexe num jogo;
+  `backloggd_lists` mostra as que existem.
+- Locais (rascunho no PC): `create_list`, `add_to_list`, `get_lists`, `export_list`. Para levar
+  uma lista local ao site, `publish_list`.

@@ -94,6 +94,23 @@ class Store:
                 c.execute("DELETE FROM library WHERE slug=? AND list_type=?", (slug, list_type))
             return len(gone)
 
+    def set_library_entry(self, slug: str, list_type: str, present: bool, name: str | None = None) -> None:
+        """Espelha localmente uma mudança feita no Backloggd (entra no topo, como 'mais recente')."""
+        with self._conn() as c:
+            if not present:
+                c.execute("DELETE FROM library WHERE slug=? AND list_type=?", (slug, list_type))
+                return
+            c.execute("INSERT INTO games (slug, name) VALUES (?, ?) ON CONFLICT(slug) DO NOTHING",
+                      (slug, name or slug))
+            top = c.execute("SELECT MIN(position) AS p FROM library WHERE list_type=?", (list_type,)).fetchone()["p"]
+            c.execute("INSERT INTO library (slug, list_type, user_rating, position, synced_at) VALUES (?,?,?,?,?) "
+                      "ON CONFLICT(slug, list_type) DO NOTHING",
+                      (slug, list_type, None, (top or 0) - 1, time.time()))
+
+    def set_user_rating(self, slug: str, rating: float | None) -> None:
+        with self._conn() as c:
+            c.execute("UPDATE library SET user_rating=? WHERE slug=?", (rating, slug))
+
     def save_game_info(self, info: GameInfo) -> None:
         with self._conn() as c:
             c.execute(

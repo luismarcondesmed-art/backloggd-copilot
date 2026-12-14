@@ -1,6 +1,6 @@
 [project]
 name = "backloggd-copilot"
-version = "0.1.0"
+version = "0.2.0"
 description = "Copiloto para o Backloggd: loga jogos, analisa sua biblioteca e recomenda jogos pelo chatbot (MCP) e por uma interface web própria."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -9,6 +9,7 @@ dependencies = [
     "beautifulsoup4>=4.12",
     "fastapi>=0.110",
     "filelock>=3.13",
+    "keyring>=25",
     "mcp>=2.3,<3",
     "playwright>=1.45",
     "uvicorn>=0.29",

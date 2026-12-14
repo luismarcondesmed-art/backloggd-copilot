@@ -15,13 +15,22 @@ analisa sua biblioteca, recomenda o que jogar e monta listas. Funciona de dois j
 
 - O Backloggd não tem API pública. O projeto abre o **seu navegador padrão** (via Playwright) com
   um perfil próprio em `~/.backloggd-copilot/browser-profile`, separado do perfil que você usa no
-  dia a dia. Você faz login **uma vez** numa janela visível; nenhuma senha é lida ou guardada por
-  este projeto. O navegador padrão precisa ser baseado em Chromium (Edge, Chrome, Brave, Vivaldi,
+  dia a dia. A sessão fica salva nesse perfil. O navegador padrão precisa ser baseado em Chromium (Edge, Chrome, Brave, Vivaldi,
   Opera). Firefox e Safari não podem ser controlados assim; nesse caso, aponte outro navegador
   com `BACKLOGGD_COPILOT_CHROME`.
+- **Conta conectada (opcional, recomendado)**: você digita usuário e senha uma vez numa janela local
+  (`backloggd-copilot account`, botão "Conectar conta" na web ou a ferramenta `connect_account` no
+  chat). A senha vai para o **cofre do sistema** (Gerenciador de Credenciais do Windows, Keychain,
+  Secret Service) via `keyring`, nunca para arquivo do projeto nem para a conversa com o Claude.
+  Quando a sessão expira, o projeto entra sozinho com ela. Se o site recusar a senha, ele **não
+  tenta de novo** até você reconectar, para não arriscar bloqueio da conta. Sem conta conectada,
+  `backloggd-copilot login` abre a janela para você entrar à mão, como antes.
 - A leitura (listas e páginas de jogo) é feita pelo HTML; o resultado fica num cache SQLite
   (`~/.backloggd-copilot/library.db`). Análises e recomendações usam só esse cache.
 - O registro de sessões dirige a interface do site (botão de log → Journal → dia → modal).
+- Status, nota, curtida e listas do Backloggd chamam as mesmas rotas que os botões da página do jogo
+  chamam, de dentro do navegador logado e com o token CSRF da página. Antes de agir, o estado é lido
+  da página, então pedir "backlog" para um jogo que já está no backlog não o tira de lá.
 - Um lock de arquivo impede que o MCP e a web usem o perfil ao mesmo tempo. O navegador só fica
   aberto durante cada operação.
 - O navegador abre numa janela real **minimizada** (o site rejeita o modo headless).
@@ -38,7 +47,7 @@ Requer [uv](https://docs.astral.sh/uv/) (ele instala o Python 3.12 sozinho).
 git clone https://github.com/<seu-usuario>/backloggd-copilot
 cd backloggd-copilot
 uv sync
-uv run backloggd-copilot login     # abre o seu navegador padrão; entre na sua conta
+uv run backloggd-copilot account   # janela para salvar usuário e senha (login automático)
 uv run backloggd-copilot sync      # lê suas listas e busca detalhes de 40 jogos
 ```
 
@@ -94,6 +103,13 @@ No Claude Desktop, adicione ao `claude_desktop_config.json`:
 | `discover_games` | jogos populares nos seus gêneros favoritos que você ainda não tem |
 | `ideas_context` | pacote de contexto para o assistente sugerir o que jogar agora |
 | `create_list` / `add_to_list` / `get_lists` / `export_list` | listas locais (markdown, csv, json) |
+| `account_status` / `connect_account` / `forget_account` | login automático: estado, janela para salvar usuário e senha, apagar |
+| `game_state` | como o jogo está na sua conta (status, tipo de played, nota, curtida) |
+| `set_game_status` | marca/desmarca played, playing, backlog, wishlist; played aceita completed, retired, shelved, abandoned |
+| `rate_game` | nota de 0,5 a 5 (0 remove); no Backloggd, dar nota também marca como played |
+| `like_game` | curte/descurte |
+| `backloggd_lists` / `create_backloggd_list` / `update_backloggd_lists` | listas na conta do Backloggd |
+| `publish_list` | cria no Backloggd uma cópia de uma lista local |
 
 ## Uso pela web
 
@@ -101,12 +117,20 @@ No Claude Desktop, adicione ao `claude_desktop_config.json`:
 uv run backloggd-copilot web       # http://127.0.0.1:8765
 ```
 
+Clique num jogo da Biblioteca para mudar status, tipo de "jogado", nota e curtida na conta. Na aba
+Listas, "Publicar no Backloggd" cria a lista no site.
+
 ## Linha de comando
 
 ```powershell
 uv run backloggd-copilot status
 uv run backloggd-copilot log "Hades" 90 --date ontem --note "chegou no Elysium"
 uv run backloggd-copilot retry
+uv run backloggd-copilot account            # janela; ou: account --login usuario (senha no terminal)
+uv run backloggd-copilot account status     # ou: account forget
+uv run backloggd-copilot mark "Bloodborne" playing
+uv run backloggd-copilot mark "Hades" played --type completed
+uv run backloggd-copilot rate "Hades" 4.5
 ```
 
 `--date` aceita `hoje`, `ontem`, `AAAA-MM-DD` ou `DD/MM/AAAA`. Se o envio falhar, a sessão fica na
@@ -140,8 +164,14 @@ Outros limites:
   Backloggd mudar a interface, o erro aponta o seletor que falhou e a sessão fica pendente.
 - A conta "Games Played" do perfil pode diferir um pouco da lista "played" (165 × 168 no teste);
   o projeto usa a lista.
-- **Não implementado**: criar listas **no** Backloggd, mudar status (playing/backlog/wishlist) e dar
-  nota. As listas daqui são locais; exporte em markdown e cole numa lista criada à mão no site.
+- **Ações na conta (status, nota, curtida, listas do Backloggd)**: as rotas foram lidas do
+  JavaScript do site em 14/12/2026 e a **leitura** do estado foi conferida ao vivo (Hades:
+  Completed, ★4,5; Bloodborne: Backlog). A escrita foi testada contra um site simulado; confira na
+  primeira vez que usar. Listas criadas pelo projeto ficam sem descrição (edite no site se quiser).
+  O Backloggd exige e-mail confirmado para criar listas.
+- **Login automático**: testado contra uma página simulada com o mesmo formulário do site
+  (`#user_login`, `#user_password`, `#user_remember_me`). A página real de login não tem captcha
+  (14/12/2026); se passar a ter, o login automático falha e é preciso entrar com `login`.
 
 ## Desenvolvimento
 

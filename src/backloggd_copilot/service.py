@@ -10,7 +10,7 @@ import time
 from datetime import date
 from typing import Any, Callable
 
-from . import analysis, config, logger, reader, recommend
+from . import actions, analysis, config, credentials, logger, reader, recommend
 from .browser import BrowserSession
 from .parse import parse_game_page
 from .store import Store
@@ -206,6 +206,94 @@ class Copilot:
                              for p in self.store.plays(limit=10)],
             "backlog_size": self.store.counts().get("backlog", 0),
         }
+
+    # ---- conta ---------------------------------------------------------------
+    def account_status(self) -> dict:
+        return {"username": config.username(), **credentials.status()}
+
+    async def connect_account(self) -> dict:
+        """Abre a janela local onde o dono digita usuário e senha (vão para o cofre, não para o chat)
+        e entra no Backloggd com elas se a sessão do navegador não estiver ativa."""
+        import asyncio
+
+        if not await asyncio.to_thread(credentials.ask_in_subprocess):
+            return {"ok": False, "error": "Janela fechada sem salvar."}
+        async with self.session_factory() as s:
+            already = await s.whoami()
+            user = already or await s.require_login()
+        config.save_settings(username=user)
+        return {"ok": True, "username": user, "login": credentials.saved_login(),
+                "note": ("A sessão do navegador já estava ativa; a senha salva será usada quando ela expirar."
+                         if already else "Login feito com a senha salva.")}
+
+    def forget_account(self) -> dict:
+        return {"removed": credentials.forget()}
+
+    # ---- ações na conta do Backloggd ---------------------------------------
+    def _mirror(self, state: dict) -> None:
+        """Copia para o cache local o estado lido da página depois da ação."""
+        for st in actions.STATUSES:
+            if st in state:
+                self.store.set_library_entry(state["slug"], st, bool(state[st]), state.get("name"))
+        if "rating" in state:
+            self.store.set_user_rating(state["slug"], state["rating"])
+
+    async def _act(self, game: str, fn) -> dict:
+        async with self.session_factory() as s:
+            await s.require_login()
+            target = await self.resolve_game(game, session=s)
+            result = await fn(s, target["slug"])
+        if "game_id" in result:
+            self._mirror(result)
+        return result
+
+    async def set_status(self, game: str, status: str, on: bool = True,
+                         played_type: str | None = None) -> dict:
+        return await self._act(game, lambda s, slug: actions.set_status(s, slug, status, on, played_type))
+
+    async def rate(self, game: str, stars: float | None) -> dict:
+        return await self._act(game, lambda s, slug: actions.rate(s, slug, stars))
+
+    async def like(self, game: str, on: bool = True) -> dict:
+        return await self._act(game, lambda s, slug: actions.like(s, slug, on))
+
+    async def game_state(self, game: str) -> dict:
+        return await self._act(game, actions.game_state)
+
+    async def backloggd_lists(self, game: str | None = None) -> list[dict]:
+        """Listas da conta no Backloggd. Com `game`, marca em quais ele já está."""
+        probe = game or next((r["slug"] for r in self.store.library(limit=1)), None)
+        if probe is None:
+            raise actions.ActionError("Informe um jogo (o Backloggd lista as listas a partir de um jogo).")
+        lists = await self._act(probe, actions.remote_lists)
+        return lists if game else [{"id": x["id"], "name": x["name"]} for x in lists]
+
+    async def update_backloggd_lists(self, game: str, add: list[str] | None = None,
+                                     remove: list[str] | None = None) -> dict:
+        return await self._act(game, lambda s, slug: actions.update_lists(s, slug, add, remove))
+
+    async def create_backloggd_list(self, title: str, games: list[str] | None = None,
+                                    ranked: bool = False) -> dict:
+        """Cria a lista na conta do Backloggd e, se vierem jogos, põe cada um nela."""
+        added, failed = [], []
+        async with self.session_factory() as s:
+            await s.require_login()
+            created = await actions.create_list(s, title, ranked=ranked)
+            for g in games or []:
+                try:
+                    target = await self.resolve_game(g, session=s)
+                    await actions.update_lists(s, target["slug"], add=[title])
+                    added.append(target["name"])
+                except Exception as exc:  # noqa: BLE001 — um jogo ruim não derruba a lista
+                    failed.append({"game": g, "error": str(exc)})
+        return {**created, "added": added, "failed": failed}
+
+    async def publish_list(self, name: str, ranked: bool = False) -> dict:
+        """Cria no Backloggd uma cópia de uma lista local, na mesma ordem."""
+        lst = next((x for x in self.store.get_lists() if x["name"] == name), None)
+        if lst is None:
+            raise KeyError(f"Lista local não encontrada: {name!r}")
+        return await self.create_backloggd_list(name, [it["slug"] for it in lst["items"]], ranked=ranked)
 
     # ---- listas locais ------------------------------------------------------
     def create_list(self, name: str, description: str = "") -> dict:

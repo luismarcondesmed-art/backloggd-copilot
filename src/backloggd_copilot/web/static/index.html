@@ -65,6 +65,13 @@ table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
 .status-done { color: var(--ok); } .status-pending { color: var(--warn); }
 .empty { padding: 24px; text-align: center; color: var(--muted); }
+dialog { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text);
+  padding: 20px; width: min(92vw, 440px); }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; background: var(--surface-2);
+  color: var(--text); cursor: pointer; font: inherit; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 pre { white-space: pre-wrap; background: var(--surface-2); padding: 12px; border-radius: 8px; font-size: .85rem; }
 </style>
 </head>
@@ -79,6 +86,7 @@ pre { white-space: pre-wrap; background: var(--surface-2); padding: 12px; border
     <button role="tab" data-tab="listas">Listas</button>
   </nav>
   <span id="who" class="muted"></span>
+  <button class="btn" id="account" title="Conta do Backloggd">Conta</button>
   <button class="btn" id="sync">Sincronizar</button>
   <button class="btn" id="theme" title="Alternar tema" aria-label="Alternar tema">◐</button>
 </div></header>
@@ -174,6 +182,22 @@ pre { white-space: pre-wrap; background: var(--surface-2); padding: 12px; border
   </div>
 </section>
 </main>
+<dialog id="game-dlg">
+  <div class="row" style="justify-content:space-between;align-items:start">
+    <h2 id="dlg-title" style="margin:0"></h2><button class="btn" id="dlg-close" aria-label="Fechar">✕</button></div>
+  <p class="muted" id="dlg-sub">Lendo a página do jogo…</p>
+  <div id="dlg-body" hidden>
+    <p style="margin:12px 0 6px">Status</p>
+    <div class="chips" id="dlg-status"></div>
+    <p style="margin:12px 0 6px">Tipo de "jogado"</p>
+    <select id="dlg-ptype"><option value="">—</option><option value="played">Jogado</option><option value="completed">Zerado</option>
+      <option value="retired">Encerrado (sem final)</option><option value="shelved">Pausado</option><option value="abandoned">Abandonado</option></select>
+    <p style="margin:12px 0 6px">Nota</p>
+    <div class="row"><select id="dlg-rate"><option value="0">Sem nota</option></select>
+      <button class="chip" id="dlg-like" aria-pressed="false">♥ Curtir</button></div>
+    <p class="muted" style="margin-top:14px"><a id="dlg-link" target="_blank" rel="noopener">Abrir no Backloggd ↗</a></p>
+  </div>
+</dialog>
 <div id="toast" role="status"></div>
 
 <script>
@@ -235,7 +259,7 @@ $("#sync").onclick = (e) => busy(e.target, async () => {
 // biblioteca
 function gameCard(g) {
   const meta = [g.year, g.user_rating != null ? "★ " + g.user_rating : null].filter(Boolean).join(" · ");
-  return `<a class="game" href="https://backloggd.com/games/${esc(g.slug)}/" target="_blank" rel="noopener" style="text-decoration:none">
+  return `<a class="game" href="https://backloggd.com/games/${esc(g.slug)}/" data-slug="${esc(g.slug)}" data-name="${esc(g.name)}" style="text-decoration:none">
     <img loading="lazy" src="${esc(g.image)}" alt="">
     <span class="t">${esc(g.name)}</span>
     <span class="muted">${esc(LIST_PT[g.list_type] || "")}${meta ? " · " + esc(meta) : ""}</span></a>`;
@@ -246,9 +270,54 @@ loaders.biblioteca = async () => {
   const rows = await api("/api/library?" + p);
   $("#lib-count").textContent = `${rows.length} jogos`;
   $("#lib-grid").innerHTML = rows.length ? rows.map(gameCard).join("")
-    : `<div class="empty" style="grid-column:1/-1">Nada aqui ainda. Faça login (<code>backloggd-copilot login</code>) e clique em Sincronizar.</div>`;
+    : `<div class="empty" style="grid-column:1/-1">Nada aqui ainda. Clique em Conectar conta e depois em Sincronizar.</div>`;
 };
 ["#lib-list", "#lib-sort"].forEach(s => $(s).onchange = loaders.biblioteca);
+
+// ações na conta (clique num jogo)
+const dlg = $("#game-dlg");
+for (let i = 1; i <= 10; i++) $("#dlg-rate").insertAdjacentHTML("beforeend", `<option value="${i / 2}">${"★".repeat(Math.floor(i / 2))}${i % 2 ? "½" : ""} (${i / 2})</option>`);
+$("#dlg-close").onclick = () => dlg.close();
+function renderState(st) {
+  $("#dlg-sub").textContent = st.name || st.slug;
+  $("#dlg-status").innerHTML = ["played", "playing", "backlog", "wishlist"].map(k =>
+    `<button class="chip" data-st="${k}" aria-pressed="${!!st[k]}">${LIST_PT[k]}</button>`).join("");
+  $("#dlg-ptype").value = st.played_type || "";
+  $("#dlg-rate").value = String(st.rating || 0);
+  $("#dlg-like").setAttribute("aria-pressed", !!st.liked);
+  $("#dlg-body").hidden = false;
+  document.querySelectorAll("#dlg-status [data-st]").forEach(b => b.onclick = () => act(b,
+    `/api/game/${dlg.dataset.slug}/status`, {status: b.dataset.st, on: b.getAttribute("aria-pressed") !== "true"}));
+}
+async function act(el, url, body) {
+  await busy(el, async () => { renderState(await api(url, {method: "POST", body})); toast("Atualizado no Backloggd."); loaders.biblioteca(); });
+}
+$("#dlg-ptype").onchange = (e) => e.target.value && act(e.target, `/api/game/${dlg.dataset.slug}/status`, {status: "played", on: true, played_type: e.target.value});
+$("#dlg-rate").onchange = (e) => act(e.target, `/api/game/${dlg.dataset.slug}/rating`, {stars: Number(e.target.value) || null});
+$("#dlg-like").onclick = (e) => act(e.target, `/api/game/${dlg.dataset.slug}/like`, {on: e.target.getAttribute("aria-pressed") !== "true"});
+$("#lib-grid").onclick = async (e) => {
+  const card = e.target.closest("[data-slug]"); if (!card) return; e.preventDefault();
+  dlg.dataset.slug = encodeURIComponent(card.dataset.slug);
+  $("#dlg-title").textContent = card.dataset.name; $("#dlg-sub").textContent = "Lendo a página do jogo…";
+  $("#dlg-body").hidden = true; $("#dlg-link").href = card.href; dlg.showModal();
+  try { renderState(await api(`/api/game/${dlg.dataset.slug}/state`)); } catch (err) { $("#dlg-sub").textContent = err.message; }
+};
+
+// conta
+async function refreshAccount() {
+  const a = await api("/api/account");
+  $("#account").textContent = a.password_saved ? (a.last_error ? "Conta: reconectar" : "Conta conectada") : "Conectar conta";
+  $("#account").title = a.password_saved ? `Login automático como ${a.login}` : "Salvar usuário e senha para login automático";
+  return a;
+}
+$("#account").onclick = (e) => busy(e.target, async () => {
+  const a = await refreshAccount();
+  if (a.password_saved && !a.last_error && !confirm(`Login automático ativo (${a.login}). Trocar a conta?`)) return;
+  toast("Uma janela vai abrir para você digitar usuário e senha.", 8000);
+  const r = await api("/api/account/connect", {method: "POST"});
+  toast(r.ok ? `Conectado: ${r.username}. ${r.note}` : r.error, 8000);
+  await refreshAccount(); await refreshStatus();
+});
 $("#lib-q").oninput = () => { clearTimeout(libTimer); libTimer = setTimeout(loaders.biblioteca, 250); };
 
 // registrar
@@ -333,7 +402,7 @@ loaders.listas = async () => {
   const lists = await api("/api/lists");
   $("#lists").innerHTML = lists.length ? lists.map(l => `<div class="card" data-list="${esc(l.name)}">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(l.name)}</h2>
-        <div class="row"><button class="btn" data-act="export">Exportar</button><button class="btn" data-act="delete">Apagar</button></div></div>
+        <div class="row"><button class="btn" data-act="publish">Publicar no Backloggd</button><button class="btn" data-act="export">Exportar</button><button class="btn" data-act="delete">Apagar</button></div></div>
       ${l.description ? `<p class="muted">${esc(l.description)}</p>` : ""}
       <ol>${l.items.map(i => `<li>${esc(i.name || i.slug)}${i.note ? ` <span class="muted">— ${esc(i.note)}</span>` : ""}
         <button class="btn" data-rm="${esc(i.slug)}" style="padding:0 6px;margin-left:6px" title="Remover">✕</button></li>`).join("")}</ol>
@@ -345,6 +414,11 @@ loaders.listas = async () => {
     card.querySelector("[data-act=delete]").onclick = async () => {
       if (!confirm(`Apagar a lista "${name}"?`)) return;
       await api(`/api/lists/${enc}`, {method: "DELETE"}); loaders.listas(); };
+    card.querySelector("[data-act=publish]").onclick = (e) => busy(e.target, async () => {
+      if (!confirm(`Criar a lista "${name}" na sua conta do Backloggd (pública)?`)) return;
+      toast("Publicando… o navegador roda em segundo plano.", 60000);
+      const r = await api(`/api/lists/${enc}/publish`, {method: "POST", body: {}});
+      toast(`Lista criada com ${r.added.length} jogos` + (r.failed.length ? `; falharam ${r.failed.length}` : "") + ".", 8000); });
     card.querySelector("[data-act=export]").onclick = async () => {
       const md = await api(`/api/lists/${enc}/export?format=markdown`);
       card.querySelector("[data-out]").innerHTML = `<pre>${esc(md)}</pre>`;
@@ -363,6 +437,7 @@ $("#list-form").onsubmit = async (e) => { e.preventDefault(); const f = e.target
     f.reset(); loaders.listas(); } catch (err) { toast(err.message); } };
 
 refreshStatus().catch(e => toast(e.message));
+refreshAccount().catch(() => {});
 show(location.hash.slice(1) || "biblioteca");
 </script>
 </body>
